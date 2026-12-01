@@ -45,8 +45,8 @@ rules:
   docs-configuration-parameters:
     status: done
     comment: >-
-      The one option, the level of values, and the guide that maps the unit are described in the
-      README.
+      The one option, the level of values, the guide that maps the unit, and the guide that tests
+      a value are described in the README.
   docs-installation-parameters: done
   entity-unavailable: done
   integration-owner: done
@@ -93,8 +93,8 @@ rules:
     status: done
     comment: >-
       At the Test level a unit with values under test raises a non-fixable issue asking the user
-      to report whether they match its panel; a unit no model matches raises one asking its owner
-      to map it, which goes once a release adds its model.
+      to test them against its panel with the guide and report the result; a unit no model
+      matches raises one asking its owner to map it, which goes once a release adds its model.
   stale-devices:
     status: exempt
     comment: An entry is one unit, which is one device; it goes with the entry.

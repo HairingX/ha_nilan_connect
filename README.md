@@ -29,6 +29,10 @@ integration shows comes from manuals and from owners who checked their own unit.
   [mapping report](https://github.com/HairingX/ha_nilan_connect/issues/new?template=mapping.yml),
   and we can add the value, or confirm one we have only from a manual. It only reads; nothing is
   written to your unit.
+- **Your unit is on the Test level?** Run [Test a value](#test-a-value): compare one value at a
+  time with your unit's panel, and send us the result through a
+  [test report](https://github.com/HairingX/ha_nilan_connect/issues/new?template=test-report.yml).
+  A value confirmed this way loses its Test mark in a later release.
 - **Your unit is not in the list?** Set it up all the same. The setup says it does not
   recognise the unit yet, shows the numbers its gateway names it by, and asks what your unit is
   called, such as "Genvex Optima 295". It is added with no entities yet, only
@@ -48,10 +52,12 @@ Nilan Connect > Configure > *Settings* > *Level*.
 | **Test** | every value: also those inferred from the order of Nilan's manual, and values tried in place of others, or new, from a source not yet confirmed on a unit |
 
 Test values may be wrong, and changing one may change a different setting. While a unit is on
-Test and uses such values, Settings > Repairs asks you to report whether they match your unit's
-panel, with a [test report](https://github.com/HairingX/ha_nilan_connect/issues/new?template=test-report.yml):
-attach the diagnostics, which list each value under test. A value confirmed this way is shown
-without Test in a later release. The message goes when you choose another level.
+Test and uses such values, Settings > Repairs asks you to test them with
+[Test a value](#test-a-value) and report the result with a
+[test report](https://github.com/HairingX/ha_nilan_connect/issues/new?template=test-report.yml):
+attach the diagnostics, which list each value under test and hold your tests. A value confirmed
+this way is shown without Test in a later release. The message goes when you choose another
+level.
 
 Every entity has the attribute *Certainty*: *Verified*, *Documented*, *Inferred* or *Test* (in the
 state attributes, `verified`, `reported`, `inferred` or `test-candidate`), the least certain of the
@@ -59,6 +65,43 @@ values it shows. An entry of a unit with estimated entities (a CTS602 or a CTS60
 showed them before levels existed is on Test; any other is on Documented, so no entity comes or
 goes with the change. An entity that a level leaves out is kept, unavailable, with its name and
 settings, for when you choose a level that has it again.
+
+## Test a value
+
+Help confirm a Test value on your own unit: Settings > Devices & services > Nilan Connect >
+Configure > **Test a value**. It is offered while the unit is on the Test level and has such
+values.
+
+1. **Choose a value.** Each Test value is listed by its name with the value read now, such as
+   "Filter timer – 3 months".
+2. **Change it on the unit.** The value is read as the screen opens. Change it on the unit's own
+   panel or app - not in Home Assistant - and press **Read now**. If it did not change, the guide
+   says so, and you can try again or compare it as it is. For a value you cannot change, such as
+   a sensor fault, choose **I can't change it – compare as it is**. Some alarms can be made to
+   change, such as the filter alarm by a filter reset.
+3. **Does it match the panel?** The guide shows its value, and the change from before. Answer
+   **Yes, value and unit match** - about the same is fine, such as 30 days and 1 month - **The
+   value matches, but the unit is wrong**, or **The value does not match**, and, if you like,
+   write what the panel shows.
+4. **Test a write**, offered where the value can be written from Home Assistant and value and
+   unit matched. It is a test: we expect the write to work, but it is not proven, so choose a
+   value the panel itself offers if you can. You choose a value within what it takes - on or off,
+   one of its states, or a number within the manual's limits. The guide reads the value, writes
+   the new one, reads it back, and shows whether the unit took it and what it reads now.
+5. **Is it on the panel now?** Answer yes or no. Where the unit took the write, set it back to
+   the value read before it, or keep the new one.
+
+Each test is saved with the unit as it ends; closing the guide part way saves nothing of the test
+under way. **Test another value**, or **Finish**. The latest 100 tests are kept, and deleted with
+the integration. The diagnostics show them under `value_tests`: per test the value's key, how
+certain it is and what it replaces, what was read before and after the change, raw registers
+included, whether it changed, your answer and note, and for a write the value written, whether
+the unit took it, what was read before it and back after it, your answer and note, and whether it
+was set back. To send them to us, download the diagnostics and attach the file to a
+[test report](https://github.com/HairingX/ha_nilan_connect/issues/new?template=test-report.yml).
+
+A read the unit leaves unanswered returns to the screen it came from, saying so; so does a write,
+and a value the unit cannot take is refused before it is sent.
 
 ## Map the unit
 
@@ -167,7 +210,8 @@ values; if it leaves the next one unanswered too, they are unavailable until it 
   address instead.
 - The diagnostics, downloaded from the integration's entry, hold every value without the email or
   where the gateway is, the level, how certain each value is, the latest writes, under
-  `test`, each value under test with what it replaces, and under `mappings` the unit's mappings.
+  `test`, each value under test with what it replaces, under `mappings` the unit's mappings, and
+  under `value_tests` the tests of its values.
 
 ### Reporting a problem
 

@@ -5,9 +5,9 @@ body:
   - type: markdown
     attributes:
       value: >-
-        Thank you for testing. The values under test are listed in the diagnostics, under
-        "test": each with its value, how certain it is, and the value it takes the place of.
-        Danish is fine.
+        Thank you for testing. Test the values with the guide: Settings > Devices & services >
+        Nilan Connect > Configure > Test a value. The diagnostics list the values under test,
+        under "test", and hold your tests, under "value_tests". Danish is fine.
   - type: dropdown
     id: model
     attributes:
@@ -45,15 +45,16 @@ body:
   - type: textarea
     id: points
     attributes:
-      label: Each value under test against the panel
+      label: Values tested without the guide
       description: >-
-        One line per value listed under "test" in the diagnostics: its name, what Home
-        Assistant shows, what the unit's panel shows at the same time, and whether they match.
+        The guide's tests are in the diagnostics. For a value you compared another way, one line
+        each: its name, what Home Assistant shows, what the unit's panel shows at the same time,
+        and whether they match.
       placeholder: |
         bypass_active: Home Assistant off, panel bypass closed - matches
         preheat_enable: Home Assistant on, panel item 20 ON - matches
     validations:
-      required: true
+      required: false
   - type: textarea
     id: notes
     attributes:

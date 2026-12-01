@@ -3337,6 +3337,20 @@
           }
         }
       },
+      "filter_stop_enable": {
+        "name": "Stop when the filter is not changed",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
       "hotwater_heater_enable": {
         "name": "Hot water electric heater",
         "state_attributes": {
@@ -3456,15 +3470,16 @@
     "step": {
       "init": {
         "title": "Nilan Connect",
-        "description": "Change the unit's settings, or map it.",
+        "description": "Change the unit's settings, or map it. On the Test level you can also test a value.",
         "menu_options": {
           "settings": "Settings",
-          "map_unit": "Map the unit"
+          "map_unit": "Map the unit",
+          "test_value": "Test a value"
         }
       },
       "settings": {
         "title": "Level of values",
-        "description": "Choose which of the unit's values get an entity.\n\n- **Verified**: only values read on a unit of this model.\n- **Documented**: also values from the manufacturer's documentation. This is the default.\n- **Test**: every value, also those inferred from the order of Nilan's manual, and values tried in place of others or new. They have not been confirmed on a unit of this model: they may be wrong, and changing one may change a different setting. If you test, please [report]({report_url}) whether they match your unit's panel.",
+        "description": "Choose which of the unit's values get an entity.\n\n- **Verified**: only values read on a unit of this model.\n- **Documented**: also values from the manufacturer's documentation. This is the default.\n- **Test**: every value, also those inferred from the order of Nilan's manual, and values tried in place of others or new. They have not been confirmed on a unit of this model: they may be wrong, and changing one may change a different setting. You can test them one at a time with *Test a value* in the menu, and [report]({report_url}) the result.",
         "data": {
           "level": "Level"
         },
@@ -3556,23 +3571,110 @@
         "title": "Finish and save",
         "description": "Mapping **{unit}** (ventilation).\n\nAt the end we scan every address once more, to catch registers that only appeared during the tests. Last time it took {duration}.",
         "submit": "Scan and save"
+      },
+      "value_choose": {
+        "title": "Test a value",
+        "description": "Testing **{unit}**.\n\nThe values on the Test level come from a source we have not confirmed. Help us confirm them: choose one, and compare it with the unit's own panel or app.\n\nEach value is shown as we read it now.",
+        "data": {
+          "value": "Value"
+        },
+        "submit": "Next"
+      },
+      "value_change": {
+        "title": "Change it on the unit",
+        "description": "Testing **{unit}**: {name}.\n\nBefore the change we read **{before}**.\n\nChange the value on the unit's own panel or app - not in Home Assistant. Then press *Read now*.\n\nIf you cannot change it, for example a sensor fault, compare it as it is. Some alarms can be made to change, such as the filter alarm by a filter reset.\n\n{problem}",
+        "menu_options": {
+          "value_read_changed": "Read now",
+          "value_as_is": "I can't change it – compare as it is"
+        }
+      },
+      "value_unchanged": {
+        "title": "No change yet",
+        "description": "Testing **{unit}**: {name}.\n\nWe still read **{now}**, as before the change. The unit may need a moment, or the change did not reach this value.\n\nTry again, or compare it as it is.",
+        "menu_options": {
+          "value_change": "Try again",
+          "value_compare": "Compare as it is"
+        }
+      },
+      "value_compare": {
+        "title": "Does it match the panel?",
+        "description": "Testing **{unit}**: {name}.\n\nWe show: **{now}**\n\n{change}\n\nDoes it match the unit's own panel or app? About the same is fine, such as 30 days and 1 month.",
+        "data": {
+          "answer": "Does it match?",
+          "note": "What does your panel show?"
+        },
+        "data_description": {
+          "note": "Optional. Write it as the panel shows it, such as \"3 months\"."
+        },
+        "submit": "Next"
+      },
+      "value_matched": {
+        "title": "It matches",
+        "description": "Testing **{unit}**: {name}.\n\nThank you. This value can also be changed from Home Assistant. You can test that too: we write a new value, and you look at the panel. Or finish this test.",
+        "menu_options": {
+          "value_write": "Test a write",
+          "value_done": "Finish this test"
+        }
+      },
+      "value_write": {
+        "title": "Test a write",
+        "description": "Testing **{unit}**: {name}.\n\n**This is a test.** The value and unit matched, so we expect the write to work. But it is not proven, and it may change something else. If you can, choose a value the panel itself offers.\n\nIt is **{now}** now. We write the new value and read it back.",
+        "data": {
+          "new_value": "New value"
+        },
+        "submit": "Write"
+      },
+      "value_written": {
+        "title": "Is it on the panel now?",
+        "description": "Testing **{unit}**: {name}.\n\nWe wrote **{written}**. {outcome} We now read **{read_back}**.\n\nLook at the unit's own panel or app.",
+        "data": {
+          "answer": "Does the panel show the new value?",
+          "note": "What does your panel show?"
+        },
+        "data_description": {
+          "note": "Optional."
+        },
+        "submit": "Next"
+      },
+      "value_restore": {
+        "title": "Set it back?",
+        "description": "Testing **{unit}**: {name}.\n\nBefore the write it was **{old}**. Set it back, or keep the new value.\n\n{problem}",
+        "menu_options": {
+          "value_set_back": "Set it back to the old value",
+          "value_keep": "Keep it"
+        }
+      },
+      "value_saved": {
+        "title": "Test saved",
+        "description": "Testing **{unit}**.\n\n{done} Thank you.\n\nTest another value, or finish.",
+        "menu_options": {
+          "value_another": "Test another value",
+          "value_finish": "Finish"
+        }
       }
     },
     "progress": {
-      "reading": "Scanning {total} addresses. Closing this stops the scan; what is already saved stays saved."
+      "reading": "Scanning {total} addresses. Closing this stops the scan; what is already saved stays saved.",
+      "value_reading": "Reading **{unit}**. It takes a few seconds.",
+      "value_writing": "Writing to **{unit}** and reading the value back. It takes a few seconds."
     },
     "error": {
       "read_failed": "The unit was busy or did not answer, so the scan stopped. Try again in a moment.",
       "unknown": "Unexpected error; see the log.",
-      "describe_other": "Describe the test when you choose Other."
+      "describe_other": "Describe the test when you choose Other.",
+      "no_answer": "The unit was busy or did not answer. Try again in a moment.",
+      "write_no_answer": "The unit did not answer the write. Look at the panel, and try again in a moment.",
+      "invalid_value": "The unit cannot take this value."
     },
     "abort": {
-      "not_loaded": "The unit is not set up right now, so it cannot be mapped. Try again once it is.",
+      "not_loaded": "The unit is not set up right now. Try again once it is.",
       "mapping_saved": "{summary} To send the mapping to us, download the diagnostics and attach the file to a [mapping report]({report_url}).",
       "mapping_gone_test": "Three newer mappings of this unit have been stored meanwhile, so this one is no longer kept: the last test was not stored.",
       "mapping_gone_reading": "Three newer mappings of this unit have been stored meanwhile, so this one is no longer kept: the last value was not stored.",
       "mapping_gone_comments": "Three newer mappings of this unit have been stored meanwhile, so this one is no longer kept: the comments on the last test were not stored.",
-      "mapping_gone_final": "Three newer mappings of this unit have been stored meanwhile, so this one is no longer kept: the last scan was not stored."
+      "mapping_gone_final": "Three newer mappings of this unit have been stored meanwhile, so this one is no longer kept: the last scan was not stored.",
+      "no_test_values": "The unit has no values on the Test level right now.",
+      "value_tests_saved": "The tests are saved with the unit; nothing is sent anywhere. To send them to us, download the diagnostics and attach the file to a [test report]({report_url})."
     }
   },
   "selector": {
@@ -3644,12 +3746,59 @@
         "hot_water": "Hot water temperature",
         "filter": "Filter (days)"
       }
+    },
+    "value_test_answer": {
+      "options": {
+        "yes": "Yes, value and unit match",
+        "unit_wrong": "The value matches, but the unit is wrong",
+        "no": "The value does not match"
+      }
+    },
+    "value_test_panel": {
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "value_test_label": {
+      "options": {
+        "on": "on",
+        "off": "off",
+        "no_reading": "no reading",
+        "not_read": "not read",
+        "no_answer": "no answer",
+        "as_is": "You compare it as it is.",
+        "changed": "It changed: {before} → {now}.",
+        "unchanged": "It did not change.",
+        "took": "The unit took it.",
+        "refused": "The unit did not take it.",
+        "saved": "The test is saved.",
+        "saved_set_back": "It is set back to {old}, and the test is saved.",
+        "saved_not_set_back": "The unit did not take {old} back: set it on the panel. The test is saved.",
+        "problem_no_answer": "**The unit was busy or did not answer.** Try again in a moment.",
+        "problem_unknown": "**Unexpected error**; see the log.",
+        "problem_invalid_value": "**The unit cannot take this value.**",
+        "decimal": ".",
+        "unit_celsius": "{value} °C",
+        "unit_percent": "{value}%",
+        "unit_ppm": "{value} ppm",
+        "unit_seconds": "{value} seconds",
+        "unit_seconds_one": "{value} second",
+        "unit_minutes": "{value} minutes",
+        "unit_minutes_one": "{value} minute",
+        "unit_days": "{value} days",
+        "unit_days_one": "{value} day",
+        "unit_months": "{value} months",
+        "unit_months_one": "{value} month",
+        "unit_rpm": "{value} rpm",
+        "unit_bar": "{value} bar"
+      }
     }
   },
   "issues": {
     "testing_points": {
       "title": "{name} tests values not confirmed on a {model}",
-      "description": "{name} uses the Test level: some of its values are inferred from the order of Nilan's manual or tried in place of others, and have not been confirmed on a {model}. Please [report]({report_url}) whether they match your unit's panel, and attach the diagnostics, which list them.\n\nTo stop testing, choose another level in the options of Nilan Connect; this message then goes away."
+      "description": "{name} uses the Test level: some of its values are inferred from the order of Nilan's manual or tried in place of others, and have not been confirmed on a {model}. Please test them against your unit's panel: Settings > Devices & services > Nilan Connect > Configure > **Test a value**. Then [report]({report_url}) the result, and attach the diagnostics, which hold your tests.\n\nTo stop testing, choose another level in the options of Nilan Connect; this message then goes away."
     },
     "unrecognised_unit": {
       "title": "{name} is not recognised yet",

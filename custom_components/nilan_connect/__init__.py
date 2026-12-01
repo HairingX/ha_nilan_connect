@@ -52,6 +52,7 @@ from .climate import CONTROLS, THERMOSTAT
 from .data import NilanConfigEntry, NilanData, identity_text, new_client, recognised
 from .entity import NilanEntityDescription, device_info
 from .mapping import remove_mappings
+from .value_tests import remove_value_tests
 from .number import NUMBERS
 from .select import SELECTS
 from .sensor import EFFICIENCY, EFFICIENCY_FROM, SENSORS
@@ -214,15 +215,16 @@ async def async_unload_entry(hass: HomeAssistant, entry: NilanConfigEntry) -> bo
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: NilanConfigEntry) -> None:
-    """Remove the unit's stored mappings with its entry."""
+    """Remove the unit's stored mappings and tests of its values with its entry."""
     await remove_mappings(hass, entry.entry_id)
+    await remove_value_tests(hass, entry.entry_id)
 
 
 @callback
 def _ask_testers_to_report(hass: HomeAssistant, entry: NilanConfigEntry, client: Client) -> None:
-    """At the Test level, raise an issue asking the user to report whether the points not
-    confirmed on the unit's model match its panel; at any other level, or with no such point,
-    remove it.
+    """At the Test level, raise an issue asking the user to test whether the points not
+    confirmed on the unit's model match its panel, and report it; at any other level, or with no
+    such point, remove it.
 
     It is not removed when the entry unloads, which would forget that the user ignored it; Home
     Assistant removes it with the entry.

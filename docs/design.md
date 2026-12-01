@@ -98,8 +98,8 @@ with a verified point: on any other it would leave no entity.
   by the entity's translation key, and not recorded, as it changes only with a reload.
 - **Repairs.** At `test`, a unit with a point under test - a candidate, or an inferred point -
   raises the issue `testing_points_<entry id>`, not fixable, of severity warning (the lowest
-  Home Assistant has), asking the user to report whether the values match the unit's panel, with
-  the test report form as its link. A setup at another level, or of a unit with nothing under
+  Home Assistant has), asking the user to test the values against the unit's panel with the
+  guide that tests a value, and report the result, with the test report form as its link. A setup at another level, or of a unit with nothing under
   test, removes it. Unloading does not: removing it there would forget that the user ignored it,
   and Home Assistant removes an entry's issues with the entry.
 - **Diagnostics.** The library's `level`, `writes`, `certainty` and `candidates` are lifted out
@@ -111,8 +111,9 @@ with a verified point: on any other it would leave no entity.
 
 ## Mapping a unit
 
-The options open on a menu: **Settings**, the level, and **Map the unit**, a guide that finds out
-with the user what the unit's registers mean, whether the model knows them or not. The options
+The options open on a menu: **Settings**, the level, **Map the unit**, a guide that finds out
+with the user what the unit's registers mean, whether the model knows them or not, and, at the
+Test level, **Test a value**. The options
 flow is Home Assistant's place for how an integration behaves, and shows menus, forms and
 progress between steps; a button is one action without steps, Repairs is for faults the user
 must fix, and the debug log only logs.
@@ -212,6 +213,56 @@ must fix, and the debug log only logs.
   number; the email, the gateway's address and its id are not in it.
 - **Reporting.** The issue form `mapping.yml` asks for the unit as the user knows it, the
   integration's version and the diagnostics.
+
+## Testing a value
+
+**Test a value** (`test_value`) is a guide that confirms a Test value with the user, against the
+unit's own panel: a value from an unconfirmed source stays at the Test level until an owner
+confirms it, and the stored tests are how they do.
+
+- **Offered.** Only while the entry is loaded, at `test`, on a unit with a Test value: a point
+  that can be read, and is a candidate or inferred. Otherwise the menu is `settings` and
+  `map_unit`, and the step itself ends with `no_test_values`.
+- **Steps.** `value_choose` lists the Test values by entity name in Home Assistant's language,
+  with the value read when the guide opened, sorted by label. Choosing one reads it
+  (`value_change`, a menu): the user changes it on the unit's panel or app, not in Home
+  Assistant, and **Read now** reads it again; a value that did not change shows `value_unchanged`,
+  which offers trying again or comparing it as it is. **I can't change it – compare as it is**
+  reads it again without a change, for a sensor fault or an alarm. `value_compare` shows the value
+  and the change, and takes a required answer - value and unit match, the unit is wrong, or the
+  value does not match - and an optional note of what the panel shows. Where value and unit
+  match on a value a write can be tried with, `value_matched` offers **Test a write**
+  (`value_write`) or finishing; otherwise the test is stored. `value_written` says whether the
+  unit took the write and what it read back, and asks whether the panel shows it; where the unit
+  took it and the value read before it can be written, `value_restore` sets it back or keeps it.
+  `value_saved` offers the next value or finishing, which says where to send the tests.
+- **Reads and writes.** Each is a progress step, as the mapping's scans are: `refresh` of the
+  keys, then `consecutive_failures` says whether the unit answered, since a refresh does not
+  raise for a read left unanswered. A write is tried only with a value the user chooses within
+  what the point takes: on or off, one of the states a select offers, or a number within the
+  manual's limits, with the step `Point.write_range()` gives; a writable point without limits
+  has no number entity, and no write is offered for it either. The value is read just before the
+  write, written with `Client.write`, and read back after `WRITE_READ_BACK_AFTER` (1 s), as the
+  library's models wait. How the write ended is the last record of the key in the client's write
+  log, from `diagnostics()`, as `write` returns only whether the unit took it.
+- **Words.** The values are worded by the guide itself, from the selector translation
+  `value_test_label`, as the mapping's words are: on and off, no reading, a state by its entity's
+  state translation, a number with the language's decimal sign, and a unit by a word of its own
+  with a singular for 1, as Home Assistant's month symbol "m" reads as metres.
+- **Failures.** A read left unanswered returns to the step it came from, a form with an error or
+  a menu with the reason in its text; an unanswered write returns to `value_write` and stores
+  nothing; `InvalidValueError` from the library is an error on the field. Every step aborts with
+  `not_loaded` while the entry is not loaded.
+- **Storage.** One `Store` per entry, `nilan_connect.value_tests.<entry id>`, holds the latest
+  `VALUE_TESTS_KEPT` (100) tests, each saved as it ends under a lock per entry; closing the
+  guide part way stores nothing of the test under way. A test holds when it ended, the key, its
+  certainty, whether it is a candidate and what it replaces, whether the user changed it on the
+  unit, the value read before and after with its raw registers, quality and time, whether it
+  changed, the answer and note, and the write: the value, the read before it, whether the unit
+  took it, how it ended and why, the read back, the panel's answer and note, and the set-back
+  with how it ended. `async_remove_entry` removes the store and its lock.
+- **Diagnostics.** `value_tests` is what the store holds, read from it, without reading the unit;
+  neither the email, the gateway's address nor its id is in it.
 
 ## Entities
 

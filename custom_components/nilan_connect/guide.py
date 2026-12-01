@@ -516,7 +516,7 @@ class MappingGuide:
         self._kinds = {key.removeprefix(kinds): text for key, text in labels.items() if key.startswith(kinds)}
         entities = await async_get_translations(self._hass, language, "entity", [DOMAIN])
         points = [point for model in MODELS if model is client.model for point in model_points(model)]
-        self._known = Known(points, _entity_names(entities), self._label("unknown"))
+        self._known = Known(points, entity_names(entities), self._label("unknown"))
 
     def _words_for(self, prefix: str) -> dict[str, str]:
         """The labels whose keys start with `prefix`, by the rest of their keys."""
@@ -535,7 +535,7 @@ class MappingGuide:
         return {"manufacturer": device.manufacturer, "model": device.model, "sw_version": device.sw_version}
 
 
-def _entity_names(translations: Mapping[str, str]) -> dict[str, str]:
+def entity_names(translations: Mapping[str, str]) -> dict[str, str]:
     """Each point's entity name, by its key: "component.<domain>.entity.<platform>.<key>.name"."""
     names: dict[str, str] = {}
     for key, text in translations.items():
