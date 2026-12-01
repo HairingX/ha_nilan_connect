@@ -1489,6 +1489,216 @@
             }
           }
         }
+      },
+      "water_valve_position": {
+        "name": "Water valve position",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "humidity_target": {
+        "name": "Humidity target",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "humidity_fan_correction": {
+        "name": "Fan speed change for humidity",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_sensor_t10": {
+        "name": "Sensor T10 temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_sensor_t11": {
+        "name": "Sensor T11 temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_sensor_t12": {
+        "name": "Sensor T12 temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_sensor_t13": {
+        "name": "Sensor T13 temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level1_supply_preset": {
+        "name": "Supply air, level 1",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level1_extract_preset": {
+        "name": "Extract air, level 1",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level2_supply_preset": {
+        "name": "Supply air, level 2",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level2_extract_preset": {
+        "name": "Extract air, level 2",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level3_supply_preset": {
+        "name": "Supply air, level 3",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level3_extract_preset": {
+        "name": "Extract air, level 3",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level4_supply_preset": {
+        "name": "Supply air, level 4",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level4_extract_preset": {
+        "name": "Extract air, level 4",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
       }
     },
     "binary_sensor": {
@@ -2233,6 +2443,48 @@
             }
           }
         }
+      },
+      "preheat_active": {
+        "name": "Preheating",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "hygrostat_active": {
+        "name": "Hygrostat",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "aux_relay_r9_active": {
+        "name": "Relay R9",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
       }
     },
     "button": {
@@ -2252,6 +2504,20 @@
       },
       "filter_replace_reset": {
         "name": "Reset filter timer",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_damper_test_start": {
+        "name": "Test fire dampers",
         "state_attributes": {
           "certainty": {
             "name": "Certainty",
@@ -2965,6 +3231,440 @@
             }
           }
         }
+      },
+      "boost_time_2": {
+        "name": "Boost duration, two presses",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "boost_time_3": {
+        "name": "Boost duration, three presses",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level_timer": {
+        "name": "Time at levels 3 and 4",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "party_timer": {
+        "name": "Party mode timer",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "stove_mode_time": {
+        "name": "Stove mode duration",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "demand_control": {
+        "name": "Demand control",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_room_panel_offset": {
+        "name": "Panel room sensor adjustment",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_preheat": {
+        "name": "Preheating temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_reheat": {
+        "name": "After-heating temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_bedroom": {
+        "name": "Bedroom temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_frost_reduction": {
+        "name": "Frost reduction temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_frost_protection_threshold": {
+        "name": "Water heater frost protection temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_defrost_stop": {
+        "name": "De-icing stop at evaporator",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "defrost_fan_speed": {
+        "name": "Fan speed while de-icing",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_compressor_hysteresis": {
+        "name": "Compressor start/stop difference",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_constant_heating": {
+        "name": "Constant heating below",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_supply_reduction": {
+        "name": "Reduce supply air below",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "supply_reduction_speed": {
+        "name": "Reduced supply air speed",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_cooling_outdoor_min": {
+        "name": "Lowest outdoor temperature for cooling",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_solar_hysteresis": {
+        "name": "Solar collector difference",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_earth_heat_exchanger_min": {
+        "name": "Earth heat exchanger lowest temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_humidity_target_max": {
+        "name": "Humidity curve outdoor temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "humidity_target_max": {
+        "name": "Highest humidity target",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "humidity_fan_range": {
+        "name": "Humidity fan speed range",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "humidity_regulation_time": {
+        "name": "Humidity regulation interval",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "water_valve_regulation_time": {
+        "name": "Water valve regulation time",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "electric_heater_regulation_time": {
+        "name": "Electric heater regulation time",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "bypass_min_time": {
+        "name": "Bypass minimum open time",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_damper_count": {
+        "name": "Number of fire dampers",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "damper_test_hour": {
+        "name": "Damper test hour",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "min_air_volume_supply": {
+        "name": "Minimum supply air volume",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
       }
     },
     "select": {
@@ -3264,6 +3964,74 @@
             }
           }
         }
+      },
+      "aux_relay_r9_function": {
+        "name": "Relay R9 function",
+        "state": {
+          "off": "Off",
+          "running": "Unit running",
+          "heat_demand": "Heat demand",
+          "filter_alarm": "Filter alarm",
+          "cooling_demand": "Cooling demand",
+          "earth_heat_exchanger": "Earth heat exchanger",
+          "solar_pump_stop_60": "Solar pump, stops at 60 °C",
+          "solar_pump_stop_52": "Solar pump, stops at 52 °C"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "aux_relay_r8_function": {
+        "name": "Relay R8 function",
+        "state": {
+          "off": "Off",
+          "running": "Unit running",
+          "heat_demand": "Heat demand",
+          "filter_alarm": "Filter alarm",
+          "cooling_demand": "Cooling demand",
+          "earth_heat_exchanger": "Earth heat exchanger",
+          "solar_pump_stop_60": "Solar pump, stops at 60 °C",
+          "solar_pump_stop_52": "Solar pump, stops at 52 °C"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "min_air_volume_mode": {
+        "name": "Minimum air mode",
+        "state": {
+          "off": "Off",
+          "winter": "Winter",
+          "summer": "Summer",
+          "auto": "Auto"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
       }
     },
     "switch": {
@@ -3423,6 +4191,104 @@
       },
       "reheat_enable": {
         "name": "After-heating",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "week_program_enable": {
+        "name": "Week program",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "panel_reheat_enable": {
+        "name": "After-heating key on the panel",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "frost_protection_enable": {
+        "name": "Water heater frost protection",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "antilegionella_enable": {
+        "name": "Anti-legionella",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "constant_heating_enable": {
+        "name": "Constant heating",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "supply_reduction_enable": {
+        "name": "Reduce supply air when cold",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level_timer_enable": {
+        "name": "Timer for levels 3 and 4",
         "state_attributes": {
           "certainty": {
             "name": "Certainty",
@@ -3786,6 +4652,8 @@
         "unit_seconds_one": "{value} second",
         "unit_minutes": "{value} minutes",
         "unit_minutes_one": "{value} minute",
+        "unit_hours": "{value} hours",
+        "unit_hours_one": "{value} hour",
         "unit_days": "{value} days",
         "unit_days_one": "{value} day",
         "unit_months": "{value} months",

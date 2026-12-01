@@ -22,6 +22,7 @@ HA_UNITS: Mapping[Unit, str] = MappingProxyType(
         Unit.PPM: UnitOfRatio.PARTS_PER_MILLION,
         Unit.SECONDS: UnitOfTime.SECONDS,
         Unit.MINUTES: UnitOfTime.MINUTES,
+        Unit.HOURS: UnitOfTime.HOURS,
         Unit.DAYS: UnitOfTime.DAYS,
         Unit.MONTHS: UnitOfTime.MONTHS,
         Unit.RPM: REVOLUTIONS_PER_MINUTE,

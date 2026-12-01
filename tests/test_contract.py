@@ -51,7 +51,8 @@ NOT_AN_ENTITY: dict[str, str] = {
 
 
 def _described() -> list[str]:
-    return [str(d.point) for descriptions in PLATFORMS.values() for d in descriptions]
+    """The key of every point's entity, but those of settings shown otherwise where only read."""
+    return [str(d.point) for descriptions in PLATFORMS.values() for d in descriptions if not d.read_only]
 
 
 def test_every_library_point_is_one_entity_or_has_a_reason_not_to_be() -> None:
@@ -59,6 +60,14 @@ def test_every_library_point_is_one_entity_or_has_a_reason_not_to_be() -> None:
     assert len(described) == len(set(described)), "a point with two entities"
     assert set(PointKey.all()) - set(described) - set(NOT_AN_ENTITY) == set()
     assert set(described) - set(PointKey.all()) == set()
+
+
+def test_a_setting_shown_otherwise_where_it_is_only_read_is_a_number_where_it_can_be_written() -> None:
+    """An Optima 270 only reads the fans' speeds at each level, which other units write."""
+    read_only = {str(d.point): platform for platform, ds in PLATFORMS.items() for d in ds if d.read_only}
+    assert read_only == dict.fromkeys(
+        [f"fan_level{n}_{side}_preset" for n in range(1, 5) for side in ("supply", "extract")], "sensor")
+    assert set(read_only) <= {str(d.point) for d in NUMBERS}
 
 
 @pytest.mark.parametrize("platform", list(PLATFORMS))

@@ -1489,6 +1489,216 @@
             }
           }
         }
+      },
+      "water_valve_position": {
+        "name": "Vandventilens stilling",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "humidity_target": {
+        "name": "Ønsket luftfugtighed",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "humidity_fan_correction": {
+        "name": "Ventilatorjustering for fugt",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_sensor_t10": {
+        "name": "Temperatur, føler T10",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_sensor_t11": {
+        "name": "Temperatur, føler T11",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_sensor_t12": {
+        "name": "Temperatur, føler T12",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_sensor_t13": {
+        "name": "Temperatur, føler T13",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level1_supply_preset": {
+        "name": "Indblæsning, trin 1",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level1_extract_preset": {
+        "name": "Udsugning, trin 1",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level2_supply_preset": {
+        "name": "Indblæsning, trin 2",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level2_extract_preset": {
+        "name": "Udsugning, trin 2",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level3_supply_preset": {
+        "name": "Indblæsning, trin 3",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level3_extract_preset": {
+        "name": "Udsugning, trin 3",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level4_supply_preset": {
+        "name": "Indblæsning, trin 4",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level4_extract_preset": {
+        "name": "Udsugning, trin 4",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
       }
     },
     "binary_sensor": {
@@ -2233,6 +2443,48 @@
             }
           }
         }
+      },
+      "preheat_active": {
+        "name": "Forvarme",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "hygrostat_active": {
+        "name": "Hygrostat",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "aux_relay_r9_active": {
+        "name": "Relæ R9",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
       }
     },
     "button": {
@@ -2252,6 +2504,20 @@
       },
       "filter_replace_reset": {
         "name": "Nulstil filtertimer",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_damper_test_start": {
+        "name": "Test brandspjæld",
         "state_attributes": {
           "certainty": {
             "name": "Sikkerhed",
@@ -2965,6 +3231,440 @@
             }
           }
         }
+      },
+      "boost_time_2": {
+        "name": "Varighed af boost, to tryk",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "boost_time_3": {
+        "name": "Varighed af boost, tre tryk",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level_timer": {
+        "name": "Tid på trin 3 og 4",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "party_timer": {
+        "name": "Timer for festtilstand",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "stove_mode_time": {
+        "name": "Varighed af brændeovnsdrift",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "demand_control": {
+        "name": "Behovsstyring",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_room_panel_offset": {
+        "name": "Justering af panelets rumføler",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_preheat": {
+        "name": "Forvarmetemperatur",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_reheat": {
+        "name": "Eftervarmetemperatur",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_bedroom": {
+        "name": "Soveværelsestemperatur",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_frost_reduction": {
+        "name": "Frostreduktion",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_frost_protection_threshold": {
+        "name": "Frostbeskyttelsestemperatur",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_defrost_stop": {
+        "name": "Afisning stopper ved fordamper",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "defrost_fan_speed": {
+        "name": "Ventilatorhastighed under afisning",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_compressor_hysteresis": {
+        "name": "Kompressorens start/stop-difference",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_constant_heating": {
+        "name": "Konstant varme under",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_supply_reduction": {
+        "name": "Reducer indblæsning under",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "supply_reduction_speed": {
+        "name": "Reduceret indblæsning",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_cooling_outdoor_min": {
+        "name": "Laveste udetemperatur for køling",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_solar_hysteresis": {
+        "name": "Solfanger, temperaturforskel",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_earth_heat_exchanger_min": {
+        "name": "Jordvarmeveksler, laveste temperatur",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_humidity_target_max": {
+        "name": "Fugtkurve, udetemperatur",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "humidity_target_max": {
+        "name": "Højeste ønskede luftfugtighed",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "humidity_fan_range": {
+        "name": "Fugtstyringens ventilatorspænd",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "humidity_regulation_time": {
+        "name": "Fugtstyringens reguleringsinterval",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "water_valve_regulation_time": {
+        "name": "Vandventilens reguleringstid",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "electric_heater_regulation_time": {
+        "name": "Elvarmens reguleringstid",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "bypass_min_time": {
+        "name": "Bypass, mindste åbningstid",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_damper_count": {
+        "name": "Antal brandspjæld",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "damper_test_hour": {
+        "name": "Klokkeslæt for spjældtest",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "min_air_volume_supply": {
+        "name": "Minimum luftmængde, indblæsning",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
       }
     },
     "select": {
@@ -3264,6 +3964,74 @@
             }
           }
         }
+      },
+      "aux_relay_r9_function": {
+        "name": "Relæ R9, funktion",
+        "state": {
+          "off": "Fra",
+          "running": "Anlæg i drift",
+          "heat_demand": "Varmebehov",
+          "filter_alarm": "Filteralarm",
+          "cooling_demand": "Kølebehov",
+          "earth_heat_exchanger": "Jordvarmeveksler",
+          "solar_pump_stop_60": "Solpumpe, stopper ved 60 °C",
+          "solar_pump_stop_52": "Solpumpe, stopper ved 52 °C"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "aux_relay_r8_function": {
+        "name": "Relæ R8, funktion",
+        "state": {
+          "off": "Fra",
+          "running": "Anlæg i drift",
+          "heat_demand": "Varmebehov",
+          "filter_alarm": "Filteralarm",
+          "cooling_demand": "Kølebehov",
+          "earth_heat_exchanger": "Jordvarmeveksler",
+          "solar_pump_stop_60": "Solpumpe, stopper ved 60 °C",
+          "solar_pump_stop_52": "Solpumpe, stopper ved 52 °C"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "min_air_volume_mode": {
+        "name": "Minimum luft, tilstand",
+        "state": {
+          "off": "Fra",
+          "winter": "Vinter",
+          "summer": "Sommer",
+          "auto": "Auto"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
       }
     },
     "switch": {
@@ -3423,6 +4191,104 @@
       },
       "reheat_enable": {
         "name": "Eftervarme",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "week_program_enable": {
+        "name": "Ugeprogram",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "panel_reheat_enable": {
+        "name": "Panelets eftervarmeknap",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "frost_protection_enable": {
+        "name": "Frostbeskyttelse af vandvarmeflade",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "antilegionella_enable": {
+        "name": "Legionellabehandling",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "constant_heating_enable": {
+        "name": "Konstant varme",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "supply_reduction_enable": {
+        "name": "Reducer indblæsning ved kulde",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level_timer_enable": {
+        "name": "Timer for trin 3 og 4",
         "state_attributes": {
           "certainty": {
             "name": "Sikkerhed",
@@ -3786,6 +4652,8 @@
         "unit_seconds_one": "{value} sekund",
         "unit_minutes": "{value} minutter",
         "unit_minutes_one": "{value} minut",
+        "unit_hours": "{value} timer",
+        "unit_hours_one": "{value} time",
         "unit_days": "{value} dage",
         "unit_days_one": "{value} dag",
         "unit_months": "{value} måneder",

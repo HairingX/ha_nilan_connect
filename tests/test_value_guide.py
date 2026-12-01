@@ -35,7 +35,7 @@ from .conftest import CTS400, EMAIL, GATEWAY_ID, HOST, NAME, entry_data, simulat
 REPOSITORY = Path(__file__).parents[1]
 TRANSLATIONS = REPOSITORY / "custom_components" / "nilan_connect" / "translations"
 CTS602 = {"device_number": 0, "device_model": 1140, "slave_device_number": 2763306, "slave_device_model": 0}
-OPTIMA_250 = {"device_number": 0, "device_model": 1040, "slave_device_number": 79250, "slave_device_model": 1}
+OPTIMA_260 = {"device_number": 0, "device_model": 1040, "slave_device_number": 70810, "slave_device_model": 26}
 EVERY_REGISTER = {(0, address): 0 for address in range(300)}
 
 BYPASS_OFFSET = 195
@@ -188,7 +188,8 @@ def test_the_value_guide_is_translated_with_its_placeholders_answers_and_words(l
     assert set(labels) == {"on", "off", "no_reading", "not_read", "no_answer", "as_is", "changed", "unchanged",
                            "took", "refused", "saved", "saved_set_back", "saved_not_set_back", "problem_no_answer",
                            "problem_unknown", "problem_invalid_value", "decimal", *units,
-                           *(f"{unit}_one" for unit in ("unit_seconds", "unit_minutes", "unit_days", "unit_months"))}
+                           *(f"{unit}_one" for unit in ("unit_seconds", "unit_minutes", "unit_hours", "unit_days",
+                                                           "unit_months"))}
     assert all("{value}" in text for key, text in labels.items() if key.startswith("unit_"))
     assert "{before}" in labels["changed"] and "{now}" in labels["changed"]
     assert "{old}" in labels["saved_set_back"] and "{old}" in labels["saved_not_set_back"]
@@ -628,7 +629,7 @@ async def test_the_tests_are_removed_with_the_entry(hass: HomeAssistant, config_
     assert config_entry.entry_id not in hass.data.get(f"{DOMAIN}_value_test_locks", {})
 
 
-@pytest.mark.parametrize("gateway", [OPTIMA_250], indirect=True, ids=["optima_250"])
+@pytest.mark.parametrize("gateway", [OPTIMA_260], indirect=True, ids=["optima_260"])
 async def test_a_candidate_is_stored_with_the_value_it_replaces(
     hass: HomeAssistant, loaded: NilanData, config_entry: MockConfigEntry
 ) -> None:

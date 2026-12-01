@@ -1,4 +1,4 @@
-"""Actions on the unit: reset its alarm, and its filter timer."""
+"""Actions on the unit: reset its alarm and its filter timer, and test its fire dampers."""
 
 from __future__ import annotations
 
@@ -35,6 +35,7 @@ def _command(point: Key[bool]) -> NilanButtonDescription:
 BUTTONS: tuple[NilanButtonDescription, ...] = (
     _command(PointKey.ALARM_RESET),
     _command(PointKey.FILTER_REPLACE_RESET),
+    _command(PointKey.FIRE_DAMPER_TEST_START),
 )
 
 

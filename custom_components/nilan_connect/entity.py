@@ -40,6 +40,9 @@ class NilanEntityDescription(EntityDescription):
     """Describes the entity of one point; its key and translation key are the point's key."""
 
     point: Key[Any]
+    read_only: bool = False
+    """Shown only where the unit can read the point but not write it: a setting that another
+    platform shows where it can be written."""
 
 
 def shown(data: NilanData, key: Key[Any]) -> bool:
@@ -62,9 +65,19 @@ def state_name(state: IntEnum) -> str:
     return state.name.lower()
 
 
+def writable(client: Client, key: Key[Any]) -> bool:
+    """Whether the unit can write `key`'s point."""
+    (point,) = client.select([key])
+    return point.writable
+
+
 def describe[D: NilanEntityDescription](data: NilanData, descriptions: tuple[D, ...]) -> list[D]:
-    """The descriptions of the points this unit shows."""
-    return [d for d in descriptions if shown(data, d.point)]
+    """The descriptions of the points this unit shows; a read-only description only where the
+    point cannot be written."""
+    return [
+        d for d in descriptions
+        if shown(data, d.point) and not (d.read_only and writable(data.client, d.point))
+    ]
 
 
 def device_info(data: NilanData) -> DeviceInfo:
