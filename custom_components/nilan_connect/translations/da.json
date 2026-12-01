@@ -3456,15 +3456,16 @@
     "step": {
       "init": {
         "title": "Nilan Connect",
-        "description": "Skift anlæggets indstillinger, eller kortlæg det.",
+        "description": "Skift anlæggets indstillinger, eller kortlæg det. På niveauet Test kan du også teste en værdi.",
         "menu_options": {
           "settings": "Indstillinger",
-          "map_unit": "Kortlæg anlægget"
+          "map_unit": "Kortlæg anlægget",
+          "test_value": "Test en værdi"
         }
       },
       "settings": {
         "title": "Niveau for værdier",
-        "description": "Vælg, hvilke af anlæggets værdier der får en entitet.\n\n- **Verificeret**: kun værdier, der er læst på et anlæg af denne model.\n- **Dokumenteret**: også værdier fra producentens dokumentation. Det er standard.\n- **Test**: alle værdier, også dem, der er udledt af rækkefølgen i Nilans manual, og værdier, der afprøves i stedet for andre eller er nye. De er ikke bekræftet på et anlæg af denne model: de kan være forkerte, og ændrer du én, kan det ændre en anden indstilling. Tester du, så [fortæl os]({report_url}), om de passer med dit anlægs panel.",
+        "description": "Vælg, hvilke af anlæggets værdier der får en entitet.\n\n- **Verificeret**: kun værdier, der er læst på et anlæg af denne model.\n- **Dokumenteret**: også værdier fra producentens dokumentation. Det er standard.\n- **Test**: alle værdier, også dem, der er udledt af rækkefølgen i Nilans manual, og værdier, der afprøves i stedet for andre eller er nye. De er ikke bekræftet på et anlæg af denne model: de kan være forkerte, og ændrer du én, kan det ændre en anden indstilling. Du kan teste dem én ad gangen med *Test en værdi* i menuen og [fortælle os]({report_url}) resultatet.",
         "data": {
           "level": "Niveau"
         },
@@ -3556,23 +3557,110 @@
         "title": "Afslut og gem",
         "description": "Kortlægger **{unit}** (ventilation).\n\nTil sidst skanner vi alle adresser én gang til, så vi også fanger registre, der først dukkede op under testene. Sidst tog det {duration}.",
         "submit": "Skan og gem"
+      },
+      "value_choose": {
+        "title": "Test en værdi",
+        "description": "Tester **{unit}**.\n\nVærdierne på niveauet Test kommer fra en kilde, vi ikke har bekræftet. Hjælp os med at bekræfte dem: vælg en, og sammenlign den med anlæggets eget panel eller app.\n\nHver værdi vises, som vi læser den nu.",
+        "data": {
+          "value": "Værdi"
+        },
+        "submit": "Næste"
+      },
+      "value_change": {
+        "title": "Skift den på anlægget",
+        "description": "Tester **{unit}**: {name}.\n\nFør ændringen læste vi **{before}**.\n\nSkift værdien på anlæggets eget panel eller app - ikke i Home Assistant. Tryk så på *Læs nu*.\n\nKan du ikke skifte den, fx ved en fejl på en føler, så sammenlign den, som den er. Nogle alarmer kan du selv få til at skifte, fx filteralarmen ved at nulstille filteret.\n\n{problem}",
+        "menu_options": {
+          "value_read_changed": "Læs nu",
+          "value_as_is": "Jeg kan ikke skifte den – sammenlign, som den er"
+        }
+      },
+      "value_unchanged": {
+        "title": "Ingen ændring endnu",
+        "description": "Tester **{unit}**: {name}.\n\nVi læser stadig **{now}**, som før ændringen. Anlægget kan have brug for et øjeblik, eller ændringen nåede ikke denne værdi.\n\nPrøv igen, eller sammenlign den, som den er.",
+        "menu_options": {
+          "value_change": "Prøv igen",
+          "value_compare": "Sammenlign, som den er"
+        }
+      },
+      "value_compare": {
+        "title": "Passer det med panelet?",
+        "description": "Tester **{unit}**: {name}.\n\nVi viser: **{now}**\n\n{change}\n\nPasser det med anlæggets eget panel eller app? Omtrent er fint, fx 30 dage og 1 måned.",
+        "data": {
+          "answer": "Passer det?",
+          "note": "Hvad viser dit panel?"
+        },
+        "data_description": {
+          "note": "Valgfrit. Skriv det, som panelet viser det, fx \"3 måneder\"."
+        },
+        "submit": "Næste"
+      },
+      "value_matched": {
+        "title": "Det passer",
+        "description": "Tester **{unit}**: {name}.\n\nTak. Denne værdi kan også ændres fra Home Assistant. Det kan du også teste: vi skriver en ny værdi, og du ser på panelet. Eller afslut denne test.",
+        "menu_options": {
+          "value_write": "Test en skrivning",
+          "value_done": "Afslut denne test"
+        }
+      },
+      "value_write": {
+        "title": "Test en skrivning",
+        "description": "Tester **{unit}**: {name}.\n\n**Dette er en test.** Værdi og enhed passede, så vi forventer, at skrivningen virker. Men det er ikke bevist, og den kan ændre noget andet. Vælg helst en værdi, som panelet selv tilbyder.\n\nDen er **{now}** nu. Vi skriver den nye værdi og læser den igen.",
+        "data": {
+          "new_value": "Ny værdi"
+        },
+        "submit": "Skriv"
+      },
+      "value_written": {
+        "title": "Står den på panelet nu?",
+        "description": "Tester **{unit}**: {name}.\n\nVi skrev **{written}**. {outcome} Nu læser vi **{read_back}**.\n\nSe på anlæggets eget panel eller app.",
+        "data": {
+          "answer": "Viser panelet den nye værdi?",
+          "note": "Hvad viser dit panel?"
+        },
+        "data_description": {
+          "note": "Valgfrit."
+        },
+        "submit": "Næste"
+      },
+      "value_restore": {
+        "title": "Sæt den tilbage?",
+        "description": "Tester **{unit}**: {name}.\n\nFør skrivningen var den **{old}**. Sæt den tilbage, eller behold den nye værdi.\n\n{problem}",
+        "menu_options": {
+          "value_set_back": "Sæt den tilbage til den gamle værdi",
+          "value_keep": "Behold den"
+        }
+      },
+      "value_saved": {
+        "title": "Testen er gemt",
+        "description": "Tester **{unit}**.\n\n{done} Tak.\n\nTest en anden værdi, eller afslut.",
+        "menu_options": {
+          "value_another": "Test en anden værdi",
+          "value_finish": "Afslut"
+        }
       }
     },
     "progress": {
-      "reading": "Skanner {total} adresser. Lukker du vinduet, stopper skanningen; det, der allerede er gemt, forbliver gemt."
+      "reading": "Skanner {total} adresser. Lukker du vinduet, stopper skanningen; det, der allerede er gemt, forbliver gemt.",
+      "value_reading": "Læser **{unit}**. Det tager få sekunder.",
+      "value_writing": "Skriver til **{unit}** og læser værdien igen. Det tager få sekunder."
     },
     "error": {
       "read_failed": "Anlægget var optaget eller svarede ikke, så skanningen stoppede. Prøv igen om lidt.",
       "unknown": "Uventet fejl; se loggen.",
-      "describe_other": "Beskriv testen, når du vælger Andet."
+      "describe_other": "Beskriv testen, når du vælger Andet.",
+      "no_answer": "Anlægget var optaget eller svarede ikke. Prøv igen om lidt.",
+      "write_no_answer": "Anlægget svarede ikke på skrivningen. Se på panelet, og prøv igen om lidt.",
+      "invalid_value": "Anlægget kan ikke tage denne værdi."
     },
     "abort": {
-      "not_loaded": "Anlægget er ikke sat op lige nu, så det kan ikke kortlægges. Prøv igen, når det er.",
+      "not_loaded": "Anlægget er ikke sat op lige nu. Prøv igen, når det er.",
       "mapping_saved": "{summary} Vil du sende kortlægningen til os, så hent diagnostikken og vedhæft filen til en [kortlægningsrapport]({report_url}).",
       "mapping_gone_test": "Der er gemt tre nyere kortlægninger af dette anlæg imens, så denne gemmes ikke længere: den sidste test blev ikke gemt.",
       "mapping_gone_reading": "Der er gemt tre nyere kortlægninger af dette anlæg imens, så denne gemmes ikke længere: den sidste værdi blev ikke gemt.",
       "mapping_gone_comments": "Der er gemt tre nyere kortlægninger af dette anlæg imens, så denne gemmes ikke længere: kommentarerne til den sidste test blev ikke gemt.",
-      "mapping_gone_final": "Der er gemt tre nyere kortlægninger af dette anlæg imens, så denne gemmes ikke længere: den sidste skanning blev ikke gemt."
+      "mapping_gone_final": "Der er gemt tre nyere kortlægninger af dette anlæg imens, så denne gemmes ikke længere: den sidste skanning blev ikke gemt.",
+      "no_test_values": "Anlægget har ingen værdier på niveauet Test lige nu.",
+      "value_tests_saved": "Testene er gemt sammen med anlægget; der sendes intet. Vil du sende dem til os, så hent diagnostikken og vedhæft filen til en [testrapport]({report_url})."
     }
   },
   "selector": {
@@ -3644,12 +3732,59 @@
         "hot_water": "Varmtvandstemperatur",
         "filter": "Filter (dage)"
       }
+    },
+    "value_test_answer": {
+      "options": {
+        "yes": "Ja, værdi og enhed passer",
+        "unit_wrong": "Værdien passer, men enheden er forkert",
+        "no": "Værdien passer ikke"
+      }
+    },
+    "value_test_panel": {
+      "options": {
+        "yes": "Ja",
+        "no": "Nej"
+      }
+    },
+    "value_test_label": {
+      "options": {
+        "on": "til",
+        "off": "fra",
+        "no_reading": "ingen måling",
+        "not_read": "ikke læst",
+        "no_answer": "intet svar",
+        "as_is": "Du sammenligner den, som den er.",
+        "changed": "Den skiftede: {before} → {now}.",
+        "unchanged": "Den skiftede ikke.",
+        "took": "Anlægget tog imod den.",
+        "refused": "Anlægget tog ikke imod den.",
+        "saved": "Testen er gemt.",
+        "saved_set_back": "Den er sat tilbage til {old}, og testen er gemt.",
+        "saved_not_set_back": "Anlægget tog ikke imod {old} igen: sæt den på panelet. Testen er gemt.",
+        "problem_no_answer": "**Anlægget var optaget eller svarede ikke.** Prøv igen om lidt.",
+        "problem_unknown": "**Uventet fejl**; se loggen.",
+        "problem_invalid_value": "**Anlægget kan ikke tage denne værdi.**",
+        "decimal": ",",
+        "unit_celsius": "{value} °C",
+        "unit_percent": "{value} %",
+        "unit_ppm": "{value} ppm",
+        "unit_seconds": "{value} sekunder",
+        "unit_seconds_one": "{value} sekund",
+        "unit_minutes": "{value} minutter",
+        "unit_minutes_one": "{value} minut",
+        "unit_days": "{value} dage",
+        "unit_days_one": "{value} dag",
+        "unit_months": "{value} måneder",
+        "unit_months_one": "{value} måned",
+        "unit_rpm": "{value} o/min",
+        "unit_bar": "{value} bar"
+      }
     }
   },
   "issues": {
     "testing_points": {
       "title": "{name} tester værdier, der ikke er bekræftet på en {model}",
-      "description": "{name} bruger niveauet Test: nogle af dens værdier er udledt af rækkefølgen i Nilans manual eller afprøves i stedet for andre, og de er ikke bekræftet på en {model}. [Fortæl os]({report_url}), om de passer med dit anlægs panel, og vedhæft diagnostikken, som viser dem.\n\nVælg et andet niveau i indstillingerne for Nilan Connect for at stoppe testen; så forsvinder beskeden."
+      "description": "{name} bruger niveauet Test: nogle af dens værdier er udledt af rækkefølgen i Nilans manual eller afprøves i stedet for andre, og de er ikke bekræftet på en {model}. Test dem mod dit anlægs panel: Indstillinger > Enheder og tjenester > Nilan Connect > Konfigurer > **Test en værdi**. [Fortæl os]({report_url}) så resultatet, og vedhæft diagnostikken, som indeholder dine tests.\n\nVælg et andet niveau i indstillingerne for Nilan Connect for at stoppe testen; så forsvinder beskeden."
     },
     "unrecognised_unit": {
       "title": "{name} er ikke genkendt endnu",

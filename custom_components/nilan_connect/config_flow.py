@@ -1,5 +1,5 @@
 """Set up a Nilan unit behind its gateway, change where it is reached, renew its email, choose
-the level of the values it shows, and map it."""
+the level of the values it shows, map it, and test its Test values."""
 
 from __future__ import annotations
 
@@ -52,6 +52,18 @@ from .guide import (
     SUGGESTIONS,
     MappingGuide,
 )
+from .value_guide import (
+    ANSWERS,
+    CONF_ANSWER,
+    CONF_NEW_VALUE,
+    CONF_NOTE,
+    CONF_VALUE as CONF_TESTED,
+    PANEL_ANSWERS,
+    READING,
+    WRITING,
+    ValueTestGuide,
+    values_under_test,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -64,6 +76,12 @@ _SELECT = cast(
 )
 _TEXT = cast(
     type[selector.Selector[selector.TextSelectorConfig]], getattr(selector, "TextSelector")
+)
+_NUMBER = cast(
+    type[selector.Selector[selector.NumberSelectorConfig]], getattr(selector, "NumberSelector")
+)
+_BOOLEAN = cast(
+    type[selector.Selector[selector.BooleanSelectorConfig]], getattr(selector, "BooleanSelector")
 )
 _MULTILINE = selector.TextSelectorConfig(multiline=True)
 
@@ -120,7 +138,7 @@ class NilanConnectConfigFlow(ConfigFlow, domain=DOMAIN):
     @staticmethod
     @callback
     def async_get_options_flow(config_entry: ConfigEntry) -> NilanOptionsFlow:
-        """Choose the level of the values the unit shows, or map the unit."""
+        """Choose the level of the values the unit shows, map the unit, or test its Test values."""
         return NilanOptionsFlow()
 
     async def async_step_user(
@@ -374,7 +392,7 @@ class NilanConnectConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class NilanOptionsFlow(OptionsFlowWithReload):
-    """The unit's settings, and the guide that maps it.
+    """The unit's settings, the guide that maps it, and the guide that tests its Test values.
 
     Settings choose the level of the values the unit shows; the entry reloads with the choice.
     Verified is offered only where the unit's model has a verified point, or while the entry is
@@ -383,15 +401,23 @@ class NilanOptionsFlow(OptionsFlowWithReload):
     Mapping scans every address of the unit once, then, after each test the user makes on the
     unit's panel and each value the user writes down from it, only those that answered, and stores
     what changed with the user's comments, and each value with its read; it changes no option.
+
+    Testing a value is offered only at the Test level, on a unit with a Test value: the user
+    compares one with the unit's panel, before and after changing it there, and may try a write of
+    it; each test is stored as it ends.
     """
 
     _started: MappingGuide | None = None
+    _tester: ValueTestGuide | None = None
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """The settings, or the guide."""
-        return self.async_show_menu(step_id="init", menu_options=["settings", "map_unit"])
+        """The settings, or a guide."""
+        options = ["settings", "map_unit"]
+        if self._loaded() and values_under_test(self.config_entry.runtime_data.client):
+            options.append("test_value")
+        return self.async_show_menu(step_id="init", menu_options=options)
 
     async def async_step_settings(
         self, user_input: dict[str, Any] | None = None
@@ -689,6 +715,277 @@ class NilanOptionsFlow(OptionsFlowWithReload):
         """The mapping gave way to newer ones of the unit, and took not the last scan."""
         return self.async_abort(reason="mapping_gone_final")
 
+    async def async_step_test_value(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Start testing a value: read every Test value, then choose one."""
+        if not self._loaded():
+            return self.async_abort(reason="not_loaded")
+        if not values_under_test(self.config_entry.runtime_data.client):
+            return self.async_abort(reason="no_test_values")
+        tester = self._require_tester()
+        return await self._test(tester.read_all, on_failure="value_choose")
+
+    async def async_step_value_read(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Show the read or write in progress; when it ends, go on, or back with its error."""
+        tester = self._require_tester()
+        task, started = tester.reading()
+        # Progress is shown at least once: a read that fails at once ends as it starts.
+        if started or not task.done():
+            return self.async_show_progress(
+                step_id="value_read",
+                progress_action=tester.progress_action,
+                progress_task=task,
+                description_placeholders=self._unit(),
+            )
+        return self.async_show_progress_done(next_step_id=await tester.finished(task))
+
+    async def async_step_value_choose(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Choose one of the Test values, each shown with the value read now; the chosen one is
+        then read before the user changes it."""
+        if not self._loaded():
+            return self.async_abort(reason="not_loaded")
+        tester = self._require_tester()
+        if user_input is not None:
+            tester.choose(str(user_input[CONF_TESTED]))
+            return await self._test(tester.read_before, on_failure="value_choose")
+        await tester.load_labels()
+        values = _SELECT(
+            selector.SelectSelectorConfig(
+                options=[selector.SelectOptionDict(value=key, label=label) for key, label in tester.choices()],
+                mode=selector.SelectSelectorMode.DROPDOWN,
+            )
+        )
+        return self.async_show_form(
+            step_id="value_choose",
+            data_schema=probatio.Schema({probatio.Required(CONF_TESTED): values}),
+            description_placeholders=self._unit(),
+            errors=tester.take_errors(),
+        )
+
+    async def async_step_value_change(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The user changes the value on the unit, then has it read; or compares it as it is."""
+        if not self._loaded():
+            return self.async_abort(reason="not_loaded")
+        tester = self._require_tester()
+        return self.async_show_menu(
+            step_id="value_change",
+            menu_options=["value_read_changed", "value_as_is"],
+            description_placeholders=self._unit(**tester.texts(), problem=tester.take_problem()),
+        )
+
+    async def async_step_value_read_changed(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Read the value after the user changed it."""
+        tester = self._require_tester()
+        return await self._test(tester.read_changed, on_failure="value_change")
+
+    async def async_step_value_as_is(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Read the value again, for a user who cannot change it."""
+        tester = self._require_tester()
+        return await self._test(tester.read_as_is, on_failure="value_change")
+
+    async def async_step_value_unchanged(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The value did not change: try again, or compare it as it is."""
+        if not self._loaded():
+            return self.async_abort(reason="not_loaded")
+        return self.async_show_menu(
+            step_id="value_unchanged",
+            menu_options=["value_change", "value_compare"],
+            description_placeholders=self._unit(**self._require_tester().texts()),
+        )
+
+    async def async_step_value_compare(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Whether the value shown matches the unit's panel, and what the panel shows."""
+        if not self._loaded():
+            return self.async_abort(reason="not_loaded")
+        tester = self._require_tester()
+        if user_input is not None:
+            tester.answer(user_input)
+            if tester.offers_write:
+                return await self.async_step_value_matched()
+            await tester.save()
+            return await self.async_step_value_saved()
+        answers = _SELECT(
+            selector.SelectSelectorConfig(
+                options=list(ANSWERS), translation_key="value_test_answer", mode=selector.SelectSelectorMode.LIST
+            )
+        )
+        schema = probatio.Schema(
+            {probatio.Required(CONF_ANSWER): answers, probatio.Optional(CONF_NOTE): str}
+        )
+        return self.async_show_form(
+            step_id="value_compare",
+            data_schema=schema,
+            description_placeholders=self._unit(**tester.texts()),
+        )
+
+    async def async_step_value_matched(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The value and unit matched: test a write, or finish the test."""
+        if not self._loaded():
+            return self.async_abort(reason="not_loaded")
+        return self.async_show_menu(
+            step_id="value_matched",
+            menu_options=["value_write", "value_done"],
+            description_placeholders=self._unit(**self._require_tester().texts()),
+        )
+
+    async def async_step_value_done(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Store the test without a write."""
+        if not self._loaded():
+            return self.async_abort(reason="not_loaded")
+        await self._require_tester().save()
+        return await self.async_step_value_saved()
+
+    async def async_step_value_write(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """A value to write, within what the value takes; it is written, then read back."""
+        if not self._loaded():
+            return self.async_abort(reason="not_loaded")
+        tester = self._require_tester()
+        if user_input is not None:
+            tester.wants_to_write(tester.coerce(user_input[CONF_NEW_VALUE]))
+            return await self._test(tester.write_new, on_failure="value_write", action=WRITING)
+        suggested = tester.suggested()
+        schema = probatio.Schema({probatio.Required(CONF_NEW_VALUE): self._new_value(tester)})
+        return self.async_show_form(
+            step_id="value_write",
+            data_schema=self.add_suggested_values_to_schema(
+                schema, {} if suggested is None else {CONF_NEW_VALUE: suggested}
+            ),
+            description_placeholders=self._unit(**tester.texts()),
+            errors=tester.take_errors(),
+        )
+
+    def _new_value(self, tester: ValueTestGuide) -> selector.Selector[Any]:
+        """The field the value to write is chosen in: a switch, its states, or a number within
+        its range."""
+        kind = tester.write_kind()
+        if kind == "boolean":
+            return _BOOLEAN(selector.BooleanSelectorConfig())
+        if kind == "state":
+            return _SELECT(
+                selector.SelectSelectorConfig(
+                    options=[selector.SelectOptionDict(value=name, label=label) for name, label in tester.states()],
+                    mode=selector.SelectSelectorMode.LIST,
+                )
+            )
+        span = tester.write_range()
+        config = selector.NumberSelectorConfig(
+            min=span.min, max=span.max, step=span.step or "any", mode=selector.NumberSelectorMode.BOX
+        )
+        unit = tester.unit_word()
+        if unit is not None:
+            config["unit_of_measurement"] = unit
+        return _NUMBER(config)
+
+    async def async_step_value_written(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Whether the unit took the write, what it reads now, and whether the panel shows it."""
+        if not self._loaded():
+            return self.async_abort(reason="not_loaded")
+        tester = self._require_tester()
+        if user_input is not None:
+            tester.panel(user_input)
+            if tester.offers_set_back:
+                return await self.async_step_value_restore()
+            await tester.save()
+            return await self.async_step_value_saved()
+        answers = _SELECT(
+            selector.SelectSelectorConfig(
+                options=list(PANEL_ANSWERS), translation_key="value_test_panel",
+                mode=selector.SelectSelectorMode.LIST,
+            )
+        )
+        schema = probatio.Schema(
+            {probatio.Required(CONF_ANSWER): answers, probatio.Optional(CONF_NOTE): str}
+        )
+        return self.async_show_form(
+            step_id="value_written",
+            data_schema=schema,
+            description_placeholders=self._unit(**tester.texts()),
+        )
+
+    async def async_step_value_restore(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Set the value back to what was read before the write, or keep the new one."""
+        if not self._loaded():
+            return self.async_abort(reason="not_loaded")
+        tester = self._require_tester()
+        return self.async_show_menu(
+            step_id="value_restore",
+            menu_options=["value_set_back", "value_keep"],
+            description_placeholders=self._unit(**tester.texts(), problem=tester.take_problem()),
+        )
+
+    async def async_step_value_set_back(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Write the value read before the write, and store the test."""
+        tester = self._require_tester()
+        return await self._test(tester.set_back, on_failure="value_restore", action=WRITING)
+
+    async def async_step_value_keep(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Keep the value written, and store the test."""
+        if not self._loaded():
+            return self.async_abort(reason="not_loaded")
+        await self._require_tester().save()
+        return await self.async_step_value_saved()
+
+    async def async_step_value_saved(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The test is stored: test another value, or finish."""
+        if not self._loaded():
+            return self.async_abort(reason="not_loaded")
+        return self.async_show_menu(
+            step_id="value_saved",
+            menu_options=["value_another", "value_finish"],
+            description_placeholders=self._unit(**self._require_tester().texts()),
+        )
+
+    async def async_step_value_another(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Read every Test value again, then choose the next."""
+        tester = self._require_tester()
+        return await self._test(tester.read_all, on_failure="value_choose")
+
+    async def async_step_value_finish(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The tests are stored with the unit."""
+        return self.async_abort(reason="value_tests_saved", description_placeholders={"report_url": TEST_REPORT_URL})
+
+    async def _test(
+        self, job: Callable[[], Awaitable[str]], *, on_failure: str, action: str = READING
+    ) -> ConfigFlowResult:
+        """Start `job`, which gives the step to go on with, and show its progress as `action`."""
+        self._require_tester().prepare(job, on_failure=on_failure, action=action)
+        return await self.async_step_value_read()
+
     async def _read(
         self, read: Callable[[], Awaitable[str]], *, on_failure: str
     ) -> ConfigFlowResult:
@@ -707,6 +1004,12 @@ class NilanOptionsFlow(OptionsFlowWithReload):
     def _loaded(self) -> bool:
         """Whether the unit's entry is set up, which every read needs."""
         return self.config_entry.state is ConfigEntryState.LOADED
+
+    def _require_tester(self) -> ValueTestGuide:
+        """The guide that tests values in this flow, made the first time it is needed."""
+        if self._tester is None:
+            self._tester = ValueTestGuide(self.hass, self.config_entry)
+        return self._tester
 
     def _require_guide(self) -> MappingGuide:
         """The guide of this flow, made the first time it is needed."""

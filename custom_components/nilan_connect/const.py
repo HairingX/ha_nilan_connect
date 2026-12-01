@@ -70,6 +70,13 @@ rest share one field, a line each."""
 VALUES_PER_PAGE: Final = 50
 """How many of a space's registers a page of the values shows."""
 
+VALUE_TESTS_KEPT: Final = 100
+"""How many of a unit's latest tests of its Test values are stored; the oldest gives way first."""
+
+WRITE_READ_BACK_AFTER: Final = 1.0
+"""Seconds the guide that tests a value waits after a write before it reads the value back, as
+the library waits for a unit to show what it took."""
+
 MAPPING_REPORT_URL: Final = "https://github.com/HairingX/ha_nilan_connect/issues/new?template=mapping.yml"
 """Where a user sends the mappings of their unit."""
 

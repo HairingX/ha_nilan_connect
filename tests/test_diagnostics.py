@@ -35,6 +35,7 @@ async def test_diagnostics_hold_every_value_but_not_the_email_or_where_the_gatew
     assert (temp_outside["certainty"], temp_outside["consecutive_failures"]) == ("verified", 0)
     assert temp_outside["at"]
     assert found["values"]["extra_sensor"]["value"] == "NONE"
+    assert (found["mappings"], found["value_tests"]) == ([], [])
     text = repr(found)
     assert EMAIL not in text and GATEWAY_ID not in text and HOST not in text
 

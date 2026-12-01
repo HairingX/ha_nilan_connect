@@ -125,7 +125,7 @@ def _commands(gateway: SimulatedMicroNabtoDevice) -> list[tuple[int, tuple[tuple
 def test_the_guide_is_translated_with_its_placeholders_labels_and_suggestions(language: str) -> None:
     options = _translations(language)["options"]
     steps = options["step"]
-    assert set(steps["init"]["menu_options"]) == {"settings", "map_unit"}
+    assert set(steps["init"]["menu_options"]) == {"settings", "map_unit", "test_value"}
     assert "{report_url}" in steps["map_start"]["description"] and "{recognised}" in steps["map_start"]["description"]
     assert set(steps["map_start"]["data"]) == set(steps["map_start"]["data_description"]) == {"fitted"}
     assert "{found}" in steps["map_found"]["description"]
