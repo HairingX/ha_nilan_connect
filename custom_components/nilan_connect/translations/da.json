@@ -3337,6 +3337,20 @@
           }
         }
       },
+      "filter_stop_enable": {
+        "name": "Stop ved manglende filterskift",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
       "hotwater_heater_enable": {
         "name": "Elvarme til varmt vand",
         "state_attributes": {

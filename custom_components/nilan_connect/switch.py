@@ -56,6 +56,7 @@ SWITCHES: tuple[NilanSwitchDescription, ...] = (
     _toggle(PointKey.HUMIDITY_CONTROL_ENABLE),
     _toggle(PointKey.DEFROST_SUPPLY_FAN),
     _toggle(PointKey.FILTER_ALARM_ON_PANEL),
+    _toggle(PointKey.FILTER_STOP_ENABLE),
     _toggle(PointKey.PANEL_LOCK_FAN_LEVEL),
     _toggle(PointKey.PANEL_LOCK_ON_OFF),
 )

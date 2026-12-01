@@ -3337,6 +3337,20 @@
           }
         }
       },
+      "filter_stop_enable": {
+        "name": "Stop when the filter is not changed",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
       "hotwater_heater_enable": {
         "name": "Hot water electric heater",
         "state_attributes": {
