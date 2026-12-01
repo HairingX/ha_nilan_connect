@@ -101,8 +101,17 @@ PLATFORM_OF: dict[str, str] = {
     str(description.point): platform
     for platform, descriptions in DESCRIBED.items()
     for description in descriptions
+    if not description.read_only
 }
 """The platform of each point's entity."""
+
+READ_ONLY_PLATFORM_OF: dict[str, str] = {
+    str(description.point): platform
+    for platform, descriptions in DESCRIBED.items()
+    for description in descriptions
+    if description.read_only
+}
+"""The platform of a point's entity on a unit that can only read it, where that differs."""
 
 
 async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -332,16 +341,17 @@ async def _keep_renamed_entities(
 
 @callback
 def _remove_lost_entities(hass: HomeAssistant, entry: NilanConfigEntry) -> None:
-    """Remove the entities of points the unit has at no level.
+    """Remove the entities of points the unit has at no level, or not on their platform.
 
     An entity the chosen level leaves out stays in the registry, with its name and settings, for
-    a level that has it again.
+    a level that has it again. The unique id alone does not tell: a setting a unit only reads has
+    another platform's entity, with the same unique id, than where it can be written.
     """
     registry = er.async_get(hass)
     data = entry.runtime_data
     for found in er.async_entries_for_config_entry(registry, entry.entry_id):
         suffix = found.unique_id.removeprefix(f"{data.name}_")
-        if found.unique_id not in data.unique_ids and not _at_some_level(data.client, found.domain, suffix):
+        if not _at_some_level(data.client, found.domain, suffix):
             registry.async_remove(found.entity_id)
 
 
@@ -353,7 +363,17 @@ def _at_some_level(client: Client, platform: str, suffix: str) -> bool:
         return any(key in keys for key in CONTROLS)
     if (platform, suffix) == (Platform.SENSOR, EFFICIENCY):
         return all(key in keys for key in EFFICIENCY_FROM)
-    return suffix in keys and PLATFORM_OF.get(suffix) == platform
+    if suffix not in keys:
+        return False
+    if suffix in READ_ONLY_PLATFORM_OF and not any(
+        point.writable
+        for model in MODELS
+        if model is client.model
+        for point in model_points(model)
+        if point.key == suffix
+    ):
+        return READ_ONLY_PLATFORM_OF[suffix] == platform
+    return PLATFORM_OF.get(suffix) == platform
 
 
 def _reload_when_the_unit_changes(hass: HomeAssistant, entry: NilanConfigEntry) -> None:

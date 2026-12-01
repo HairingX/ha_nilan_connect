@@ -87,7 +87,7 @@ An entity is created for a point the client has, so the level alone decides the 
 changing it reloads the entry. An entity the new level leaves out stays in the entity registry,
 unavailable, with the name, area and settings the user gave it, for a level that has it again;
 only an entity of a point the unit has at no level - not among its model's keys, or found missing
-by its scan - is removed as lost. A candidate that replaces a point of the same key keeps that
+by its scan - or on a platform the unit does not show it on, is removed as lost. A candidate that replaces a point of the same key keeps that
 entity and its id: only the register behind it changes. Verified is offered only for a model
 with a verified point: on any other it would leave no entity.
 
@@ -292,6 +292,10 @@ unavailable.
 
 - Device classes follow Home Assistant's: a fan level or a fan preset has none; a dead band,
   a difference of temperatures, is `temperature_delta` (`number/const.py`).
+- A setting a unit can only read is a diagnostic sensor where another unit has it as a number:
+  an Optima 270's gateway does not take writes to the fans' speeds at each level, which other
+  units write. Its description is marked `read_only`; both entities have the same unique id, on
+  different platforms, and the unit's model says which one it has.
 - An alarm code and its info are numbers without an order, so they have no state class and no
   long-term statistics.
 - The heat recovery efficiency is the supply side's temperature ratio,

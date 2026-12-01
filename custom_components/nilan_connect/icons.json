@@ -45,6 +45,39 @@
       },
       "electric_coil": {
         "default": "mdi:heating-coil"
+      },
+      "fan_level1_supply_preset": {
+        "default": "mdi:fan"
+      },
+      "fan_level1_extract_preset": {
+        "default": "mdi:fan"
+      },
+      "fan_level2_supply_preset": {
+        "default": "mdi:fan"
+      },
+      "fan_level2_extract_preset": {
+        "default": "mdi:fan"
+      },
+      "fan_level3_supply_preset": {
+        "default": "mdi:fan"
+      },
+      "fan_level3_extract_preset": {
+        "default": "mdi:fan"
+      },
+      "fan_level4_supply_preset": {
+        "default": "mdi:fan"
+      },
+      "fan_level4_extract_preset": {
+        "default": "mdi:fan"
+      },
+      "water_valve_position": {
+        "default": "mdi:valve"
+      },
+      "humidity_target": {
+        "default": "mdi:water-percent"
+      },
+      "humidity_fan_correction": {
+        "default": "mdi:fan-plus"
       }
     },
     "binary_sensor": {
@@ -71,6 +104,12 @@
       },
       "preheat_coil_fitted": {
         "default": "mdi:heating-coil"
+      },
+      "hygrostat_active": {
+        "default": "mdi:water-percent"
+      },
+      "aux_relay_r9_active": {
+        "default": "mdi:electric-switch"
       }
     },
     "button": {
@@ -79,6 +118,9 @@
       },
       "filter_replace_reset": {
         "default": "mdi:air-filter"
+      },
+      "fire_damper_test_start": {
+        "default": "mdi:fire"
       }
     },
     "number": {
@@ -129,16 +171,46 @@
       },
       "temp_defrost_low_threshold": {
         "default": "mdi:snowflake-melt"
+      },
+      "min_air_volume_supply": {
+        "default": "mdi:fan-minus"
+      },
+      "temp_defrost_stop": {
+        "default": "mdi:snowflake-melt"
+      },
+      "defrost_fan_speed": {
+        "default": "mdi:snowflake-melt"
+      },
+      "fan_level_timer": {
+        "default": "mdi:timer-outline"
+      },
+      "party_timer": {
+        "default": "mdi:timer-outline"
       }
     },
     "select": {
       "fan_level": {
         "default": "mdi:fan"
+      },
+      "aux_relay_r9_function": {
+        "default": "mdi:electric-switch"
+      },
+      "aux_relay_r8_function": {
+        "default": "mdi:electric-switch"
+      },
+      "min_air_volume_mode": {
+        "default": "mdi:fan-minus"
       }
     },
     "switch": {
       "enable": {
         "default": "mdi:power"
+      },
+      "fan_level_timer_enable": {
+        "default": "mdi:timer-outline"
+      },
+      "week_program_enable": {
+        "default": "mdi:calendar-week"
       }
     }
   }

@@ -345,20 +345,22 @@ async def test_an_optima_312s_electric_coil_is_shown_by_its_name(
 
 
 @pytest.mark.parametrize("gateway", [OPTIMA_301], indirect=True, ids=["optima_301"])
-async def test_an_optima_301_shows_no_preheat_switch_below_the_test_level_and_its_cooling_setting_is_in_c(
+async def test_an_optima_301s_preheat_switch_keeps_its_entity_and_its_cooling_setting_is_in_c(
     hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, config_entry: MockConfigEntry
 ) -> None:
-    """Its setpoint 20 is the minimum air volume, which the preheat switch wrote; the switch's
-    entry stays for the preheat tried at setpoint 16 at the Test level."""
+    """Genvex's workbook gives preheat as setpoint 16, which the switch an installation has shows
+    at the Documented level."""
     gateway.setpoint_registers[(0, 1)] = 55
+    gateway.setpoint_registers[(0, 16)] = 1
     config_entry.add_to_hass(hass)
     switch = _registered(hass, config_entry, "switch", PointKey.PREHEAT_ENABLE)
     cooling = _registered(hass, config_entry, "number", PointKey.COOLING_TEMPERATURE)
     await _set_up(hass, config_entry)
     registry = er.async_get(hass)
     data: NilanData = config_entry.runtime_data
-    assert switch.unique_id not in data.unique_ids
-    assert registry.async_get(switch.entity_id) is not None
+    assert switch.unique_id in data.unique_ids
+    preheat = hass.states.get(switch.entity_id)
+    assert preheat is not None and preheat.state == STATE_ON
     number = registry.async_get(cooling.entity_id)
     assert number is not None and number.unit_of_measurement == UnitOfTemperature.CELSIUS
     state = hass.states.get(cooling.entity_id)
@@ -420,3 +422,119 @@ async def test_a_cts602s_electric_hot_water_supplement_is_a_switch(
     assert er.async_get(hass).async_get(select.entity_id) is None
     assert _state(hass, "switch", PointKey.HOTWATER_HEATER_ENABLE).state == STATE_ON
     await _unload(hass, entry)
+
+
+OPTIMA_251 = {**OPTIMA_250, "slave_device_model": 8}
+PRESETS = [f"fan_level{n}_{side}_preset" for n in range(1, 5) for side in ("supply", "extract")]
+"""The fans' speeds at each level."""
+
+
+@pytest.mark.parametrize("gateway", [OPTIMA_270], indirect=True, ids=["optima_270"])
+async def test_an_optima_270s_fan_speeds_at_each_level_are_sensors_as_it_only_reads_them(
+    hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, config_entry: MockConfigEntry
+) -> None:
+    """Its gateway does not take writes to them; a number left from elsewhere goes."""
+    gateway.setpoint_registers[(0, 10)] = 30
+    config_entry.add_to_hass(hass)
+    number = _registered(hass, config_entry, "number", PointKey.FAN_LEVEL1_SUPPLY_PRESET)
+    await _set_up(hass, config_entry)
+    assert er.async_get(hass).async_get(number.entity_id) is None
+    level_1 = _state(hass, "sensor", PointKey.FAN_LEVEL1_SUPPLY_PRESET)
+    assert (float(level_1.state), level_1.attributes["unit_of_measurement"]) == (30, PERCENTAGE)
+    sensor = _entity(hass, "sensor", PointKey.FAN_LEVEL1_SUPPLY_PRESET)
+    assert sensor is not None and sensor.entity_category is EntityCategory.DIAGNOSTIC
+    assert all(_entity(hass, "sensor", key) is not None for key in PRESETS)
+    assert all(_entity(hass, "number", key) is None for key in PRESETS)
+    await _unload(hass, config_entry)
+
+
+@pytest.mark.parametrize("gateway", [OPTIMA_250], indirect=True, ids=["optima_250"])
+async def test_a_unit_that_writes_its_fan_speeds_at_each_level_has_them_as_numbers_only(
+    hass: HomeAssistant, config_entry: MockConfigEntry
+) -> None:
+    config_entry.add_to_hass(hass)
+    sensor = _registered(hass, config_entry, "sensor", PointKey.FAN_LEVEL1_SUPPLY_PRESET)
+    await _set_up(hass, config_entry)
+    assert er.async_get(hass).async_get(sensor.entity_id) is None
+    assert all(_entity(hass, "number", key) is not None for key in PRESETS if "level4" not in key)
+    assert all(_entity(hass, "sensor", key) is None for key in PRESETS)
+    await _unload(hass, config_entry)
+
+
+@pytest.mark.parametrize("gateway", [OPTIMA_314], indirect=True, ids=["optima_314"])
+async def test_an_optima_314s_fan_speeds_at_each_level_are_sensors_only_at_the_test_level(
+    hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice
+) -> None:
+    entry = _at_test_level(gateway)
+    await _set_up(hass, entry)
+    assert _state(hass, "sensor", PointKey.FAN_LEVEL4_EXTRACT_PRESET).attributes["certainty"] == "test-candidate"
+    hass.config_entries.async_update_entry(entry, options={CONF_LEVEL: "documented"})
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    data: NilanData = entry.runtime_data
+    assert f"{NAME}_{PointKey.FAN_LEVEL4_EXTRACT_PRESET}" not in data.unique_ids
+    assert _entity(hass, "sensor", PointKey.FAN_LEVEL4_EXTRACT_PRESET) is not None
+    await _unload(hass, entry)
+
+
+@pytest.mark.parametrize("gateway", [OPTIMA_312], indirect=True, ids=["optima_312"])
+async def test_an_optima_312s_relays_and_minimum_air_mode_are_choices_of_their_functions(
+    hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, loaded: NilanData
+) -> None:
+    """Its user manual's items 27, 36 and 40."""
+    r8 = _state(hass, "select", PointKey.AUX_RELAY_R8_FUNCTION)
+    assert r8.attributes["options"] == ["running", "heat_demand", "solar_pump_stop_60", "solar_pump_stop_52"]
+    assert r8.state == "solar_pump_stop_60"
+    assert _state(hass, "select", PointKey.AUX_RELAY_R9_FUNCTION).attributes["options"] == [
+        "off", "running", "heat_demand", "filter_alarm", "cooling_demand", "earth_heat_exchanger"]
+    assert _state(hass, "select", PointKey.MIN_AIR_VOLUME_MODE).attributes["options"] == [
+        "off", "winter", "summer", "auto"]
+    entry = _entity(hass, "select", PointKey.AUX_RELAY_R8_FUNCTION)
+    assert entry is not None
+    await hass.services.async_call(
+        "select", "select_option", {"entity_id": entry.entity_id, "option": "running"}, blocking=True
+    )
+    for _ in range(100):
+        if gateway.received(SETPOINT_WRITE):
+            break
+        await asyncio.sleep(0.01)
+    assert (0, 32, 2) in [item for command in gateway.received(SETPOINT_WRITE) for item in command.items]
+
+
+@pytest.mark.parametrize("gateway", [OPTIMA_250], indirect=True, ids=["optima_250"])
+async def test_an_optimas_timer_for_levels_3_and_4_is_a_duration_in_hours(
+    hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, config_entry: MockConfigEntry
+) -> None:
+    gateway.setpoint_registers[(0, 13)] = 3
+    await _set_up(hass, config_entry)
+    timer = _state(hass, "number", PointKey.FAN_LEVEL_TIMER)
+    assert (timer.state, timer.attributes["unit_of_measurement"]) == ("3", UnitOfTime.HOURS)
+    assert (timer.attributes["min"], timer.attributes["max"]) == (1, 9)
+    assert timer.attributes["device_class"] == "duration"
+    assert _state(hass, "switch", PointKey.FAN_LEVEL_TIMER_ENABLE).state == STATE_OFF
+    await _unload(hass, config_entry)
+
+
+@pytest.mark.parametrize("gateway", [OPTIMA_260], indirect=True, ids=["optima_260"])
+async def test_an_optima_260s_status_bits_are_binary_sensors(
+    hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, config_entry: MockConfigEntry
+) -> None:
+    """Bit 3 of datapoint 15 is the filter alarm, bit 14 the electric preheater."""
+    gateway.datapoint_registers[(0, 15)] = 1 << 3 | 1 << 14
+    await _set_up(hass, config_entry)
+    assert _state(hass, "binary_sensor", PointKey.FILTER_OK).state == STATE_ON
+    assert _state(hass, "binary_sensor", PointKey.PREHEAT_ACTIVE).state == STATE_ON
+    assert _state(hass, "binary_sensor", PointKey.HYGROSTAT_ACTIVE).state == STATE_OFF
+    await _unload(hass, config_entry)
+
+
+@pytest.mark.parametrize("gateway", [OPTIMA_251], indirect=True, ids=["optima_251"])
+async def test_an_optima_251s_fire_damper_test_is_a_button(
+    hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, loaded: NilanData
+) -> None:
+    """Its user manual's item 46: "1 = fire test now"."""
+    entry = _entity(hass, "button", PointKey.FIRE_DAMPER_TEST_START)
+    assert entry is not None
+    await hass.services.async_call("button", "press", {"entity_id": entry.entity_id}, blocking=True)
+    assert [command.items for command in gateway.received(SETPOINT_WRITE)] == [((0, 42, 1),)]
+    assert _entity(hass, "sensor", PointKey.TEMP_SENSOR_T10) is not None

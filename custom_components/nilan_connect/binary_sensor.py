@@ -82,6 +82,7 @@ BINARY_SENSORS: tuple[NilanBinarySensorDescription, ...] = (
     _state(PointKey.RUNNING, BinarySensorDeviceClass.RUNNING),
     # No register says whether an after-heating element is fitted.
     _state(PointKey.REHEAT_ACTIVE, BinarySensorDeviceClass.HEAT, enabled=False),
+    _state(PointKey.PREHEAT_ACTIVE, BinarySensorDeviceClass.HEAT),
     _state(PointKey.REHEAT_COIL_FITTED, None, category=EntityCategory.DIAGNOSTIC),
     _state(PointKey.PREHEAT_COIL_FITTED, None, category=EntityCategory.DIAGNOSTIC),
     _state(PointKey.HEAT_PUMP_ACTIVE, BinarySensorDeviceClass.RUNNING),
@@ -93,6 +94,8 @@ BINARY_SENSORS: tuple[NilanBinarySensorDescription, ...] = (
     _input(PointKey.DIGITAL_INPUT_1),
     _input(PointKey.DIGITAL_INPUT_2),
     _input(PointKey.DIGITAL_INPUT_3),
+    _state(PointKey.HYGROSTAT_ACTIVE, None, category=EntityCategory.DIAGNOSTIC),
+    _state(PointKey.AUX_RELAY_R9_ACTIVE, None, category=EntityCategory.DIAGNOSTIC),
     _alarm(PointKey.ALARM_EXTERNAL_STOP),
     _alarm(PointKey.ALARM_EXTERNAL_FILTER),
     _alarm(PointKey.ALARM_HIGH_PRESSURE),

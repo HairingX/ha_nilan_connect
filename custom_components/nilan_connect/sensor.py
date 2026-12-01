@@ -60,6 +60,18 @@ def _code(point: Key[Any]) -> NilanSensorDescription:
     )
 
 
+def _preset(point: Key[float]) -> NilanSensorDescription:
+    """A fan level's speed where the unit only reads it; where it can be written, it is a
+    number."""
+    return NilanSensorDescription(
+        key=str(point),
+        translation_key=str(point),
+        point=point,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        read_only=True,
+    )
+
+
 def _state(
     point: Key[Any], *, diagnostic: bool = False, enabled: bool = True
 ) -> NilanSensorDescription:
@@ -112,6 +124,7 @@ SENSORS: tuple[NilanSensorDescription, ...] = (
     _reading(PointKey.FAN_RPM_EXTRACT),
     _reading(PointKey.ROTOR_SPEED),
     _reading(PointKey.BYPASS_POSITION),
+    _reading(PointKey.WATER_VALVE_POSITION),
     _reading(PointKey.PREHEAT_OUTPUT),
     # No register says whether an after-heating element is fitted.
     _reading(PointKey.REHEAT_OUTPUT, enabled=False),
@@ -125,6 +138,8 @@ SENSORS: tuple[NilanSensorDescription, ...] = (
     _reading(PointKey.HUMIDITY_AVG, SensorDeviceClass.HUMIDITY),
     _reading(PointKey.HUMIDITY_HIGH_LEVEL),
     _reading(PointKey.HUMIDITY_HIGH_LEVEL_TIME, SensorDeviceClass.DURATION),
+    _reading(PointKey.HUMIDITY_TARGET, SensorDeviceClass.HUMIDITY),
+    _reading(PointKey.HUMIDITY_FAN_CORRECTION),
     _reading(PointKey.VOC_LEVEL, SensorDeviceClass.VOLATILE_ORGANIC_COMPOUNDS_PARTS),
     _temperature(PointKey.TEMP_EXHAUST),
     _temperature(PointKey.TEMP_EXTRACT),
@@ -139,6 +154,11 @@ SENSORS: tuple[NilanSensorDescription, ...] = (
     _temperature(PointKey.TEMP_FROST_PROTECTION),
     _temperature(PointKey.TEMP_CONTROLLER, enabled=False),
     _temperature(PointKey.TEMP_AUX),
+    # No published source says what sensors T10 to T13 measure, nor whether a unit has them.
+    _temperature(PointKey.TEMP_SENSOR_T10, enabled=False),
+    _temperature(PointKey.TEMP_SENSOR_T11, enabled=False),
+    _temperature(PointKey.TEMP_SENSOR_T12, enabled=False),
+    _temperature(PointKey.TEMP_SENSOR_T13, enabled=False),
     _temperature(PointKey.TEMP_HOTWATER_TOP),
     _temperature(PointKey.TEMP_HOTWATER_BOTTOM),
     _temperature(PointKey.TEMP_CENTRAL_HEAT_SUPPLY),
@@ -151,6 +171,19 @@ SENSORS: tuple[NilanSensorDescription, ...] = (
     _temperature(PointKey.TEMP_PRESSURE_PIPE),
     _temperature(PointKey.TEMP_BUFFER_TANK),
     _temperature(PointKey.TEMP_HEAT_PUMP_OUTDOOR),
+    *(
+        _preset(point)
+        for point in (
+            PointKey.FAN_LEVEL1_SUPPLY_PRESET,
+            PointKey.FAN_LEVEL2_SUPPLY_PRESET,
+            PointKey.FAN_LEVEL3_SUPPLY_PRESET,
+            PointKey.FAN_LEVEL4_SUPPLY_PRESET,
+            PointKey.FAN_LEVEL1_EXTRACT_PRESET,
+            PointKey.FAN_LEVEL2_EXTRACT_PRESET,
+            PointKey.FAN_LEVEL3_EXTRACT_PRESET,
+            PointKey.FAN_LEVEL4_EXTRACT_PRESET,
+        )
+    ),
 )
 
 EFFICIENCY_FROM: tuple[Key[float], Key[float], Key[float]] = (

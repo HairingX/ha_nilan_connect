@@ -39,6 +39,7 @@ TRANSLATIONS = REPOSITORY / "custom_components" / "nilan_connect" / "translation
 
 EVERY_REGISTER = {(0, address): 0 for address in range(300)}
 OPTIMA_250 = {"device_number": 0, "device_model": 1040, "slave_device_number": 79250, "slave_device_model": 1}
+OPTIMA_260 = {"device_number": 0, "device_model": 1040, "slave_device_number": 70810, "slave_device_model": 26}
 OPTIMA_301 = {"device_number": 0, "device_model": 1040, "slave_device_number": 79250, "slave_device_model": 5}
 CTS602 = {"device_number": 0, "device_model": 1140, "slave_device_number": 2763306, "slave_device_model": 0}
 
@@ -125,13 +126,14 @@ async def test_each_level_shows_the_entities_of_the_points_of_the_certainties_it
     await _unload(hass, entry)
 
 
+@pytest.mark.parametrize("gateway", [OPTIMA_260], indirect=True, ids=["optima_260"])
 @pytest.mark.parametrize("level", ["documented", "test"])
-async def test_an_optima_250s_bypass_is_read_from_its_on_off_datapoint_only_at_the_test_level(
+async def test_an_optima_260s_bypass_is_read_from_its_status_bit_only_at_the_test_level(
     hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, level: str
 ) -> None:
-    """Datapoint 104 is the bypass's opening, 0-100 %; the workbook gives 107 as "Bypass ON/OFF".
-    The entity keeps its id at either level."""
-    gateway.datapoint_registers[(0, 104)] = 63
+    """Datapoint 11 is the bypass's opening, 0-100; the workbook gives bit 10 of datapoint 15 as
+    "Bypass ON/OFF". The entity keeps its id at either level."""
+    gateway.datapoint_registers[(0, 11)] = 63
     entry = _entry(gateway, level)
     await _set_up(hass, entry)
     bypass = _state(hass, "binary_sensor", PointKey.BYPASS_ACTIVE)
@@ -141,23 +143,24 @@ async def test_an_optima_250s_bypass_is_read_from_its_on_off_datapoint_only_at_t
 
 
 @pytest.mark.parametrize("gateway", [OPTIMA_301], indirect=True, ids=["optima_301"])
-async def test_an_optima_301_has_a_preheat_switch_and_a_minimum_air_volume_only_at_the_test_level(
+async def test_an_optima_301_has_its_relay_r9_and_lowest_cooling_temperature_only_at_the_test_level(
     hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice
 ) -> None:
-    gateway.setpoint_registers[(0, 16)] = 1
+    gateway.setpoint_registers[(0, 23)] = 1
     entry = _entry(gateway, "test")
     await _set_up(hass, entry)
-    switch = _attributes(hass, "switch", PointKey.PREHEAT_ENABLE)
-    assert switch["certainty"] == "test-candidate"
+    relay = _state(hass, "select", PointKey.AUX_RELAY_R9_FUNCTION)
+    assert (relay.state, relay.attributes["certainty"]) == ("running", "test-candidate")
     registry = er.async_get(hass)
-    volume = registry.async_get(registry.async_get_entity_id("number", DOMAIN, f"{NAME}_min_air_volume") or "")
-    assert volume is not None and volume.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+    cooling = registry.async_get(
+        registry.async_get_entity_id("number", DOMAIN, f"{NAME}_temp_cooling_outdoor_min") or "")
+    assert cooling is not None and cooling.disabled_by is er.RegistryEntryDisabler.INTEGRATION
     hass.config_entries.async_update_entry(entry, options={CONF_LEVEL: "documented"})
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
     data: NilanData = entry.runtime_data
-    assert {f"{NAME}_preheat_enable", f"{NAME}_min_air_volume"}.isdisjoint(data.unique_ids)
-    assert {("switch", "preheat_enable"), ("number", "min_air_volume")} <= _entities(hass, entry)
+    assert {f"{NAME}_aux_relay_r9_function", f"{NAME}_temp_cooling_outdoor_min"}.isdisjoint(data.unique_ids)
+    assert {("select", "aux_relay_r9_function"), ("number", "temp_cooling_outdoor_min")} <= _entities(hass, entry)
     await _unload(hass, entry)
 
 
@@ -240,7 +243,7 @@ async def test_an_entry_that_showed_estimated_values_of_a_model_without_them_is_
     data = await _set_up_added(hass, entry)
     assert dict(entry.options) == {CONF_LEVEL: "documented"} and str(data.client.level) == "documented"
     found = _entities(hass, entry)
-    assert {("switch", "preheat_enable"), ("number", "min_air_volume")}.isdisjoint(found)
+    assert {("switch", "panel_reheat_enable"), ("number", "temp_cooling_outdoor_min")}.isdisjoint(found)
     assert not any(point.candidate is not None for point in data.client.points.values())
     assert _issue(hass, entry) is None
     await _unload(hass, entry)
@@ -277,10 +280,11 @@ async def test_an_entity_is_as_certain_as_the_least_certain_point_it_shows(
     await _unload(hass, entry)
 
 
+@pytest.mark.parametrize("gateway", [OPTIMA_260], indirect=True, ids=["optima_260"])
 async def test_a_thermostat_showing_a_point_under_test_says_so(
     hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice
 ) -> None:
-    """An Optima 250's thermostat shows whether the bypass is open."""
+    """An Optima 260's thermostat shows whether the bypass is open."""
     entry = _entry(gateway, "test")
     await _set_up(hass, entry)
     assert _attributes(hass, "climate", THERMOSTAT)["certainty"] == "test-candidate"
@@ -387,16 +391,19 @@ async def test_a_unit_with_nothing_under_test_is_not_asked_to_report_at_the_test
 # ============================================================================= diagnostics
 
 
+@pytest.mark.parametrize("gateway", [OPTIMA_260], indirect=True, ids=["optima_260"])
 async def test_the_diagnostics_list_each_candidate_used_with_what_it_replaces(
     hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice
 ) -> None:
-    gateway.datapoint_registers[(0, 107)] = 1
+    gateway.datapoint_registers[(0, 15)] = 1 << 10
+    gateway.setpoint_registers[(0, 46)] = 20
     entry = _entry(gateway, "test")
     await _set_up(hass, entry)
     found = await async_get_config_entry_diagnostics(hass, entry)
     assert found["level"] == "test"
-    assert found["test"]["candidates"] == {
-        "bypass_active": {"value": True, "certainty": "reported", "replaces": "bypass_active"}}
+    candidates = found["test"]["candidates"]
+    assert candidates["bypass_active"] == {"value": True, "certainty": "reported", "replaces": "bypass_active"}
+    assert candidates["demand_control"] == {"value": 20, "certainty": "reported", "replaces": None}
     assert found["test"]["inferred"] == {}
     assert found["certainty"]["temp_supply"] == "reported"
     assert not {"level", "certainty", "candidates"} & set(found["gateway"])
