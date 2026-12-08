@@ -1686,6 +1686,34 @@
           }
         }
       },
+      "fan_level5_supply_preset": {
+        "name": "Supply air, level 5",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level6_supply_preset": {
+        "name": "Supply air, level 6",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
       "fan_level4_extract_preset": {
         "name": "Extract air, level 4",
         "state_attributes": {

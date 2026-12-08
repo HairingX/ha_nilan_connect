@@ -67,6 +67,12 @@
       "fan_level4_supply_preset": {
         "default": "mdi:fan"
       },
+      "fan_level5_supply_preset": {
+        "default": "mdi:fan"
+      },
+      "fan_level6_supply_preset": {
+        "default": "mdi:fan"
+      },
       "fan_level4_extract_preset": {
         "default": "mdi:fan"
       },

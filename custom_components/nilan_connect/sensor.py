@@ -122,6 +122,8 @@ SENSORS: tuple[NilanSensorDescription, ...] = (
     _reading(PointKey.ANALOG_INPUT_VOLTAGE, SensorDeviceClass.VOLTAGE, enabled=False, diagnostic=True),
     _reading(PointKey.DIGITAL_INPUT_1_ACTIVE_TIME, SensorDeviceClass.DURATION, enabled=False, diagnostic=True),
     _reading(PointKey.FAN_LEVEL_ROOM_TEMPERATURE, enabled=False, diagnostic=True),
+    _reading(PointKey.FAN_LEVEL5_SUPPLY_PRESET, diagnostic=True),
+    _reading(PointKey.FAN_LEVEL6_SUPPLY_PRESET, diagnostic=True),
     NilanSensorDescription(
         key=str(PointKey.DAMPER_TEST_LAST_DATE),
         translation_key=str(PointKey.DAMPER_TEST_LAST_DATE),

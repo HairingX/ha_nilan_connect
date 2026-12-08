@@ -1686,6 +1686,34 @@
           }
         }
       },
+      "fan_level5_supply_preset": {
+        "name": "Indblæsning, trin 5",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level6_supply_preset": {
+        "name": "Indblæsning, trin 6",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
       "fan_level4_extract_preset": {
         "name": "Udsugning, trin 4",
         "state_attributes": {

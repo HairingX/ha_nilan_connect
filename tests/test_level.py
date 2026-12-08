@@ -401,9 +401,11 @@ TRIED_ON_A_CTS400: dict[tuple[str, str], tuple[bool, bool, EntityCategory]] = {
     ("number", "user_selection_1_fan_level"): (False, True, EntityCategory.CONFIG),
     ("number", "user_selection_2_fan_level"): (False, True, EntityCategory.CONFIG),
     ("sensor", "fan_level_room_temperature"): (True, False, EntityCategory.DIAGNOSTIC),
+    ("sensor", "fan_level5_supply_preset"): (False, False, EntityCategory.DIAGNOSTIC),
+    ("sensor", "fan_level6_supply_preset"): (False, False, EntityCategory.DIAGNOSTIC),
 }
-"""The entities of the CTS400 values a real unit read beyond its manual's range: whether each is
-disabled or hidden by default, and its category."""
+"""The entities of the CTS400 values a real unit read beyond its manual's range, or at registers
+its manual does not name: whether each is disabled or hidden by default, and its category."""
 
 
 @pytest.mark.parametrize("gateway", [CTS400], indirect=True, ids=["cts400"])
@@ -411,6 +413,7 @@ disabled or hidden by default, and its category."""
 async def test_a_cts400s_values_read_beyond_its_manuals_range_are_entities_only_at_the_test_level(
     hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, level: str
 ) -> None:
+    gateway.setpoint_registers.update({(0, 67): 1000, (0, 68): 1000})
     entry = _entry(gateway, level)
     await _set_up(hass, entry)
     registry = er.async_get(hass)
@@ -421,6 +424,21 @@ async def test_a_cts400s_values_read_beyond_its_manuals_range_are_entities_only_
             found[(platform, key)] = (each.disabled_by is not None, each.hidden_by is not None, each.entity_category)
     assert found == (TRIED_ON_A_CTS400 if level == "test" else {})
     assert (_issue(hass, entry) is not None) is (level == "test")
+    await _unload(hass, entry)
+
+
+@pytest.mark.parametrize("gateway", [CTS400], indirect=True, ids=["cts400"])
+@pytest.mark.parametrize("key", ["fan_level5_supply_preset", "fan_level6_supply_preset"])
+async def test_a_fan_level_only_a_user_selection_chooses_shows_its_supply_speed_as_a_test_reading(
+    hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, key: str
+) -> None:
+    """A real CTS400 read 1000 at HR 67 and 68, which its manual does not name."""
+    gateway.setpoint_registers.update({(0, 67): 1000, (0, 68): 1000})
+    entry = _entry(gateway, "test")
+    await _set_up(hass, entry)
+    state = _state(hass, "sensor", key)
+    assert (float(state.state), state.attributes["unit_of_measurement"], state.attributes["certainty"]) == (
+        100.0, "%", "test-candidate")
     await _unload(hass, entry)
 
 
