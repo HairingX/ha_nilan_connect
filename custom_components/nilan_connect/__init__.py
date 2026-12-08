@@ -190,7 +190,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: NilanConfigEntry) -> boo
         await _identify_gateway(hass, entry)
         entry.runtime_data = NilanData(client=client, name=name, unit_model=entry.data.get(CONF_UNIT_MODEL, ""))
         # A unit no model matches has no entity to bring its device, which the guide maps.
-        dr.async_get(hass).async_get_or_create(config_entry_id=entry.entry_id, **device_info(entry.runtime_data))
+        dr.async_get(hass).async_get_or_create(config_entry_id=entry.entry_id, **device_info(entry.runtime_data).as_dict())
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
         _remove_lost_entities(hass, entry)
         _ask_testers_to_report(hass, entry, client)
