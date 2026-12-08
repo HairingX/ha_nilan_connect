@@ -78,7 +78,6 @@ FROM_THE_MANUAL: dict[tuple[str, str], tuple[bool, bool, EntityCategory | None]]
     **{("number", key): (False, True, CONFIG) for key in ("user_selection_1_timeout", "user_selection_2_timeout")},
     ("number", "temp_low_room_stop"): (True, True, CONFIG),
     ("select", "extra_input"): (False, False, CONFIG),
-    ("sensor", "temp_supply_after_heater"): (False, False, None),
     **{("sensor", key): (True, False, DIAGNOSTIC) for key in (
         "installed_option", "output_function", "fire_thermostat_reset", "fire_damper_test_interval",
         "fire_damper_test_time_ago", "analog_input_voltage", "digital_input_1_active_time")},
@@ -87,7 +86,8 @@ FROM_THE_MANUAL: dict[tuple[str, str], tuple[bool, bool, EntityCategory | None]]
         "fire_input_normally_closed")},
 }
 """Every entity the rest of the CTS400's Modbus manual adds, whether it is disabled or hidden by
-default, and its category; T7 is the supply air after the heater a CTS602 has too."""
+default, and its category. T7, the supply air after the heater, is not among them: the unit has no
+after-heating element, so it has none."""
 
 WITHOUT_EXTRA_SENSOR: frozenset[tuple[str, str]] = frozenset({
     ("sensor", "co2_level"), ("sensor", "voc_level"), ("number", "co2_threshold"),
@@ -500,7 +500,6 @@ async def test_a_level_without_limits_has_no_levels(
         ("number", "user_selection_2_timeout", "0"),
         ("number", "temp_low_room_stop", "0.0"),
         ("select", "extra_input", "user_selection_2"),
-        ("sensor", "temp_supply_after_heater", "0.0"),
         ("sensor", "installed_option", "normal"),
         ("sensor", "output_function", "off"),
         ("sensor", "fire_thermostat_reset", "manual"),
