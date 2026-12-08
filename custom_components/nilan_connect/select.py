@@ -68,6 +68,7 @@ STATE_SELECTS: tuple[NilanSelectDescription, ...] = (
     _choice(PointKey.AUX_RELAY_R9_FUNCTION),
     _choice(PointKey.AUX_RELAY_R8_FUNCTION),
     _choice(PointKey.MIN_AIR_VOLUME_MODE),
+    _choice(PointKey.EXTRA_INPUT),
 )
 
 SELECTS: tuple[NilanSelectDescription, ...] = (FAN_LEVEL, *STATE_SELECTS)

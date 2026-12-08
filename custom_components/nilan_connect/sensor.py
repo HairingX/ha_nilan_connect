@@ -34,7 +34,11 @@ class NilanSensorDescription(NilanEntityDescription, SensorEntityDescription):
 
 
 def _reading(
-    point: Key[Any], device_class: SensorDeviceClass | None = None, *, enabled: bool = True
+    point: Key[Any],
+    device_class: SensorDeviceClass | None = None,
+    *,
+    enabled: bool = True,
+    diagnostic: bool = False,
 ) -> NilanSensorDescription:
     return NilanSensorDescription(
         key=str(point),
@@ -42,6 +46,7 @@ def _reading(
         point=point,
         device_class=device_class,
         state_class=SensorStateClass.MEASUREMENT,
+        entity_category=EntityCategory.DIAGNOSTIC if diagnostic else None,
         entity_registry_enabled_default=enabled,
     )
 
@@ -107,6 +112,18 @@ SENSORS: tuple[NilanSensorDescription, ...] = (
     _state(PointKey.DAMPER_TEST_DAY, diagnostic=True),
     # The coil fitted is shown by the binary sensors of each kind of coil.
     _state(PointKey.ELECTRIC_COIL, diagnostic=True, enabled=False),
+    # An installer's setting, or a fire protection's, that the unit only reads.
+    _state(PointKey.INSTALLED_OPTION, diagnostic=True, enabled=False),
+    _state(PointKey.OUTPUT_FUNCTION, diagnostic=True, enabled=False),
+    _state(PointKey.FIRE_THERMOSTAT_RESET, diagnostic=True, enabled=False),
+    _state(PointKey.FIRE_DAMPER_TEST_INTERVAL, diagnostic=True, enabled=False),
+    # What an installer checks of the inputs and the fire protection.
+    _reading(PointKey.FIRE_DAMPER_TEST_TIME_AGO, SensorDeviceClass.DURATION, enabled=False, diagnostic=True),
+    _reading(PointKey.ANALOG_INPUT_VOLTAGE, SensorDeviceClass.VOLTAGE, enabled=False, diagnostic=True),
+    _reading(PointKey.DIGITAL_INPUT_1_ACTIVE_TIME, SensorDeviceClass.DURATION, enabled=False, diagnostic=True),
+    _reading(PointKey.FAN_LEVEL_ROOM_TEMPERATURE, enabled=False, diagnostic=True),
+    _reading(PointKey.FAN_LEVEL5_SUPPLY_PRESET, diagnostic=True),
+    _reading(PointKey.FAN_LEVEL6_SUPPLY_PRESET, diagnostic=True),
     NilanSensorDescription(
         key=str(PointKey.DAMPER_TEST_LAST_DATE),
         translation_key=str(PointKey.DAMPER_TEST_LAST_DATE),

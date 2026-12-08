@@ -12,8 +12,9 @@ import pytest
 import pytest_socket
 import yaml
 from homeassistant.config_entries import ConfigFlowResult
-from homeassistant.const import STATE_OFF, STATE_ON
+from homeassistant.const import STATE_OFF, STATE_ON, EntityCategory
 from homeassistant.core import HomeAssistant, State
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
@@ -24,6 +25,7 @@ from pytest_homeassistant.common import MockConfigEntry
 from custom_components.nilan_connect.climate import THERMOSTAT
 from custom_components.nilan_connect.const import (
     CONF_LEVEL,
+    CONF_UNIT_MODEL,
     DOMAIN,
     TEST_REPORT_URL,
     TESTING_ISSUE,
@@ -33,6 +35,7 @@ from custom_components.nilan_connect.diagnostics import async_get_config_entry_d
 from custom_components.nilan_connect.entity import CERTAINTIES
 
 from .conftest import CTS400, GATEWAY_ID, NAME, entry_data, simulated_gateway
+from .test_entities import FROM_THE_MANUAL
 
 REPOSITORY = Path(__file__).parents[1]
 TRANSLATIONS = REPOSITORY / "custom_components" / "nilan_connect" / "translations"
@@ -42,6 +45,7 @@ OPTIMA_250 = {"device_number": 0, "device_model": 1040, "slave_device_number": 7
 OPTIMA_260 = {"device_number": 0, "device_model": 1040, "slave_device_number": 70810, "slave_device_model": 26}
 OPTIMA_301 = {"device_number": 0, "device_model": 1040, "slave_device_number": 79250, "slave_device_model": 5}
 CTS602 = {"device_number": 0, "device_model": 1140, "slave_device_number": 2763306, "slave_device_model": 0}
+UNKNOWN = {"device_number": 1, "device_model": 9999, "slave_device_number": 1, "slave_device_model": 1}
 
 
 @pytest.fixture(params=[OPTIMA_250], ids=["optima_250"])
@@ -253,17 +257,16 @@ async def test_an_entry_that_showed_estimated_values_of_a_model_without_them_is_
 
 
 @pytest.mark.parametrize("gateway", [CTS400], indirect=True, ids=["cts400"])
-async def test_every_entity_of_a_cts400_says_it_is_verified(
-    hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice
+async def test_every_entity_of_a_cts400_says_it_is_verified_but_those_the_rest_of_its_manual_adds(
+    hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, entity_registry_enabled_by_default: None
 ) -> None:
+    """The rest of the manual's registers were read on a unit, but not matched to what it showed."""
     entry = _entry(gateway, "documented")
     await _set_up(hass, entry)
-    for platform, key in _entities(hass, entry):
-        entity_id = er.async_get(hass).async_get_entity_id(platform, DOMAIN, f"{NAME}_{key}")
-        state = hass.states.get(entity_id or "")
-        if state is not None:
-            assert state.attributes["certainty"] == "verified", (platform, key)
-    assert _attributes(hass, "button", PointKey.FILTER_REPLACE_RESET)["certainty"] == "verified"
+    found = {key: _attributes(hass, *key)["certainty"] for key in _entities(hass, entry)}
+    assert found == {key: "reported" if key in FROM_THE_MANUAL else "verified" for key in found}
+    assert set(FROM_THE_MANUAL) <= set(found)
+    assert found[("button", PointKey.FILTER_REPLACE_RESET)] == "verified"
     await _unload(hass, entry)
 
 
@@ -377,14 +380,84 @@ async def test_below_the_test_level_nobody_is_asked_to_report(
     await _unload(hass, entry)
 
 
-@pytest.mark.parametrize("gateway", [CTS400], indirect=True, ids=["cts400"])
+@pytest.mark.parametrize("gateway", [UNKNOWN], indirect=True, ids=["unrecognised"])
 async def test_a_unit_with_nothing_under_test_is_not_asked_to_report_at_the_test_level(
     hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice
 ) -> None:
-    """Every point of a CTS400 is verified, and it has no candidate."""
-    entry = _entry(gateway, "test")
+    """A unit no model matches has no point at all."""
+    entry = MockConfigEntry(
+        domain=DOMAIN, title=NAME, unique_id=GATEWAY_ID,
+        data=entry_data(gateway, **{CONF_UNIT_MODEL: "Genvex Optima 295"}),
+        options={CONF_LEVEL: "test"}, version=2, minor_version=2,
+    )
     await _set_up(hass, entry)
     assert _issue(hass, entry) is None
+    await _unload(hass, entry)
+
+
+# ===================================================================== a CTS400 under test
+
+TRIED_ON_A_CTS400: dict[tuple[str, str], tuple[bool, bool, EntityCategory]] = {
+    ("number", "user_selection_1_fan_level"): (False, True, EntityCategory.CONFIG),
+    ("number", "user_selection_2_fan_level"): (False, True, EntityCategory.CONFIG),
+    ("sensor", "fan_level_room_temperature"): (True, False, EntityCategory.DIAGNOSTIC),
+    ("sensor", "fan_level5_supply_preset"): (False, False, EntityCategory.DIAGNOSTIC),
+    ("sensor", "fan_level6_supply_preset"): (False, False, EntityCategory.DIAGNOSTIC),
+}
+"""The entities of the CTS400 values a real unit read beyond its manual's range, or at registers
+its manual does not name: whether each is disabled or hidden by default, and its category."""
+
+
+@pytest.mark.parametrize("gateway", [CTS400], indirect=True, ids=["cts400"])
+@pytest.mark.parametrize("level", ["documented", "test"])
+async def test_a_cts400s_values_read_beyond_its_manuals_range_are_entities_only_at_the_test_level(
+    hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, level: str
+) -> None:
+    gateway.setpoint_registers.update({(0, 67): 1000, (0, 68): 1000})
+    entry = _entry(gateway, level)
+    await _set_up(hass, entry)
+    registry = er.async_get(hass)
+    found: dict[tuple[str, str], tuple[bool, bool, EntityCategory | None]] = {}
+    for platform, key in TRIED_ON_A_CTS400:
+        entity_id = registry.async_get_entity_id(platform, DOMAIN, f"{NAME}_{key}")
+        if (each := registry.async_get(entity_id or "")) is not None:
+            found[(platform, key)] = (each.disabled_by is not None, each.hidden_by is not None, each.entity_category)
+    assert found == (TRIED_ON_A_CTS400 if level == "test" else {})
+    assert (_issue(hass, entry) is not None) is (level == "test")
+    await _unload(hass, entry)
+
+
+@pytest.mark.parametrize("gateway", [CTS400], indirect=True, ids=["cts400"])
+@pytest.mark.parametrize("key", ["fan_level5_supply_preset", "fan_level6_supply_preset"])
+async def test_a_fan_level_only_a_user_selection_chooses_shows_its_supply_speed_as_a_test_reading(
+    hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, key: str
+) -> None:
+    """A real CTS400 read 1000 at HR 67 and 68, which its manual does not name."""
+    gateway.setpoint_registers.update({(0, 67): 1000, (0, 68): 1000})
+    entry = _entry(gateway, "test")
+    await _set_up(hass, entry)
+    state = _state(hass, "sensor", key)
+    assert (float(state.state), state.attributes["unit_of_measurement"], state.attributes["certainty"]) == (
+        100.0, "%", "test-candidate")
+    await _unload(hass, entry)
+
+
+@pytest.mark.parametrize("gateway", [CTS400], indirect=True, ids=["cts400"])
+@pytest.mark.parametrize(("key", "shown"), [("user_selection_1_fan_level", "5"), ("user_selection_2_fan_level", "6")])
+async def test_a_user_selections_fan_level_beyond_those_it_can_be_set_to_is_shown_in_a_box(
+    hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, key: str, shown: str
+) -> None:
+    """A real CTS400 read 5 and 6, which its manual's 0-4 does not include."""
+    entry = _entry(gateway, "test")
+    await _set_up(hass, entry)
+    state = _state(hass, "number", key)
+    assert (state.state, state.attributes["min"], state.attributes["max"], state.attributes["mode"]) == (
+        shown, 0, 4, "box")
+    assert state.attributes["certainty"] == "test-candidate"
+    with pytest.raises(ServiceValidationError):
+        await hass.services.async_call(
+            "number", "set_value", {"entity_id": state.entity_id, "value": 5}, blocking=True)
+    assert not gateway.received(0x2B)
     await _unload(hass, entry)
 
 
@@ -433,7 +506,7 @@ async def test_the_diagnostics_list_nothing_under_test_below_the_test_level(
     found = await async_get_config_entry_diagnostics(hass, entry)
     assert found["level"] == "documented"
     assert found["test"] == {"candidates": {}, "inferred": {}}
-    assert set(found["certainty"].values()) == {"verified"}
+    assert set(found["certainty"].values()) == {"verified", "reported"}
     await _unload(hass, entry)
 
 

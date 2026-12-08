@@ -96,6 +96,20 @@ BINARY_SENSORS: tuple[NilanBinarySensorDescription, ...] = (
     _input(PointKey.DIGITAL_INPUT_3),
     _state(PointKey.HYGROSTAT_ACTIVE, None, category=EntityCategory.DIAGNOSTIC),
     _state(PointKey.AUX_RELAY_R9_ACTIVE, None, category=EntityCategory.DIAGNOSTIC),
+    _state(PointKey.FIRE_INPUT_ACTIVE, None, enabled=False, category=EntityCategory.DIAGNOSTIC),
+    _state(
+        PointKey.FIRE_DAMPER_OPEN,
+        BinarySensorDeviceClass.OPENING,
+        enabled=False,
+        category=EntityCategory.DIAGNOSTIC,
+    ),
+    _state(PointKey.FIRE_DAMPER_CLOSED, None, enabled=False, category=EntityCategory.DIAGNOSTIC),
+    # An installer's setting, or a fire protection's, that the unit only reads.
+    _state(PointKey.UNIT_STOP, None, enabled=False, category=EntityCategory.DIAGNOSTIC),
+    _state(PointKey.SENSOR_T2_DESELECTED, None, enabled=False, category=EntityCategory.DIAGNOSTIC),
+    _state(
+        PointKey.FIRE_INPUT_NORMALLY_CLOSED, None, enabled=False, category=EntityCategory.DIAGNOSTIC
+    ),
     _alarm(PointKey.ALARM_EXTERNAL_STOP),
     _alarm(PointKey.ALARM_EXTERNAL_FILTER),
     _alarm(PointKey.ALARM_HIGH_PRESSURE),

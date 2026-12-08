@@ -23,7 +23,7 @@ from nilan_connect.testing import FakeClock, SimulatedMicroNabtoDevice
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.nilan_connect import value_guide, value_tests
-from custom_components.nilan_connect.const import CONF_LEVEL, DOMAIN, TEST_REPORT_URL, TESTING_ISSUE
+from custom_components.nilan_connect.const import CONF_LEVEL, CONF_UNIT_MODEL, DOMAIN, TEST_REPORT_URL, TESTING_ISSUE
 from custom_components.nilan_connect.data import NilanData
 from custom_components.nilan_connect.diagnostics import async_get_config_entry_diagnostics
 from custom_components.nilan_connect.units import HA_UNITS
@@ -36,6 +36,7 @@ REPOSITORY = Path(__file__).parents[1]
 TRANSLATIONS = REPOSITORY / "custom_components" / "nilan_connect" / "translations"
 CTS602 = {"device_number": 0, "device_model": 1140, "slave_device_number": 2763306, "slave_device_model": 0}
 OPTIMA_260 = {"device_number": 0, "device_model": 1040, "slave_device_number": 70810, "slave_device_model": 26}
+UNKNOWN = {"device_number": 1, "device_model": 9999, "slave_device_number": 1, "slave_device_model": 1}
 EVERY_REGISTER = {(0, address): 0 for address in range(300)}
 
 BYPASS_OFFSET = 195
@@ -203,14 +204,15 @@ def test_the_value_guide_is_translated_with_its_placeholders_answers_and_words(l
 
 @pytest.mark.parametrize(
     ("gateway", "level", "offered"),
-    [(CTS602, "test", True), (CTS602, "documented", False), (CTS400, "test", False)],
-    indirect=["gateway"], ids=["cts602_test", "cts602_documented", "cts400_test"],
+    [(CTS602, "test", True), (CTS602, "documented", False), (CTS400, "test", True), (UNKNOWN, "test", False)],
+    indirect=["gateway"], ids=["cts602_test", "cts602_documented", "cts400_test", "unrecognised_test"],
 )
 async def test_testing_a_value_is_offered_only_at_the_test_level_on_a_unit_with_test_values(
     hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, level: str, offered: bool
 ) -> None:
-    """A CTS400 has no value on the Test level."""
-    entry = MockConfigEntry(domain=DOMAIN, title=NAME, unique_id=GATEWAY_ID, data=entry_data(gateway),
+    """A unit no model matches has no value on the Test level."""
+    named = {CONF_UNIT_MODEL: "Genvex Optima 295"} if gateway.identity == UNKNOWN else {}
+    entry = MockConfigEntry(domain=DOMAIN, title=NAME, unique_id=GATEWAY_ID, data=entry_data(gateway, **named),
                             options={CONF_LEVEL: level}, version=2, minor_version=2)
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
