@@ -8,6 +8,7 @@ from typing import Any
 
 from homeassistant.const import (
     REVOLUTIONS_PER_MINUTE,
+    UnitOfElectricPotential,
     UnitOfPressure,
     UnitOfRatio,
     UnitOfTemperature,
@@ -27,6 +28,7 @@ HA_UNITS: Mapping[Unit, str] = MappingProxyType(
         Unit.MONTHS: UnitOfTime.MONTHS,
         Unit.RPM: REVOLUTIONS_PER_MINUTE,
         Unit.BAR: UnitOfPressure.BAR,
+        Unit.VOLT: UnitOfElectricPotential.VOLT,
     }
 )
 """Every unit a Nilan value has."""

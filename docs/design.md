@@ -269,7 +269,13 @@ confirms it, and the stored tests are how they do.
 Each platform describes its entities once per point, and creates one where the unit has that
 point at the entry's level. A CTS400 has every entity it had with version 1 of this integration,
 on the same platform, with the same unique id, disabled or hidden by default as it was: a test
-holds the whole list, on an entry migrated from minor version 1.
+holds the whole list, on an entry migrated from minor version 1, and with it every entity the rest
+of its Modbus manual added since, its category included.
+
+A number is a slider unless its unit can hold a value beyond those it can be written with: a
+CTS400 read 5 and 6 as its user selections' fan levels, which its manual sets from 0 to 4. Such a
+number is a box, which shows the value as it is; only the manual's range is written. A choice the
+unit holds that no state names, such as a CTS400's extra input at 3, is unknown, and not offered.
 
 An entity subscribes to its keys and to the client's `CONNECTED` status, and sets its `_attr_`
 values in `_show` on every change. It sets them in its constructor too: Home Assistant reads

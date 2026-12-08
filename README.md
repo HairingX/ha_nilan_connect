@@ -190,7 +190,8 @@ and codes, bypass, de-icing and winter mode; a thermostat that turns the unit on
 fan level and the room temperature it aims for; the settings the manufacturer's documents list,
 as numbers, switches and choices; and buttons to reset the alarm and the filter timer, and to test
 an Optima 251's fire dampers. A setting the unit can only read, such as an Optima 270's fan speeds
-at each level, is a sensor. The heat recovery efficiency is worked out from the outdoor, supply
+at each level, is a sensor; a CTS400's installer and fire protection settings are diagnostic
+sensors, disabled until you enable them. The heat recovery efficiency is worked out from the outdoor, supply
 and extract air temperatures.
 
 ## How data is updated

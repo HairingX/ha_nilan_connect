@@ -78,6 +78,30 @@
       },
       "humidity_fan_correction": {
         "default": "mdi:fan-plus"
+      },
+      "installed_option": {
+        "default": "mdi:heating-coil"
+      },
+      "output_function": {
+        "default": "mdi:export"
+      },
+      "fire_thermostat_reset": {
+        "default": "mdi:fire"
+      },
+      "fire_damper_test_interval": {
+        "default": "mdi:fire"
+      },
+      "fire_damper_test_time_ago": {
+        "default": "mdi:fire"
+      },
+      "analog_input_voltage": {
+        "default": "mdi:sine-wave"
+      },
+      "digital_input_1_active_time": {
+        "default": "mdi:timer-outline"
+      },
+      "fan_level_room_temperature": {
+        "default": "mdi:fan"
       }
     },
     "binary_sensor": {
@@ -110,6 +134,21 @@
       },
       "aux_relay_r9_active": {
         "default": "mdi:electric-switch"
+      },
+      "fire_input_active": {
+        "default": "mdi:fire"
+      },
+      "fire_damper_open": {
+        "default": "mdi:fire"
+      },
+      "fire_damper_closed": {
+        "default": "mdi:fire"
+      },
+      "unit_stop": {
+        "default": "mdi:power"
+      },
+      "fire_input_normally_closed": {
+        "default": "mdi:fire"
       }
     },
     "button": {
@@ -186,6 +225,21 @@
       },
       "party_timer": {
         "default": "mdi:timer-outline"
+      },
+      "user_selection_1_fan_level": {
+        "default": "mdi:fan"
+      },
+      "user_selection_2_fan_level": {
+        "default": "mdi:fan"
+      },
+      "user_selection_1_timeout": {
+        "default": "mdi:timer-outline"
+      },
+      "user_selection_2_timeout": {
+        "default": "mdi:timer-outline"
+      },
+      "temp_low_room_stop": {
+        "default": "mdi:thermometer-off"
       }
     },
     "select": {
@@ -200,6 +254,9 @@
       },
       "min_air_volume_mode": {
         "default": "mdi:fan-minus"
+      },
+      "extra_input": {
+        "default": "mdi:import"
       }
     },
     "switch": {

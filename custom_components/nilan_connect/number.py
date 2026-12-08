@@ -9,6 +9,7 @@ from homeassistant.components.number import (
     NumberDeviceClass,
     NumberEntity,
     NumberEntityDescription,
+    NumberMode,
 )
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
@@ -54,6 +55,19 @@ def _user_setting(point: Key[Any], device_class: NumberDeviceClass | None) -> Ni
         translation_key=str(point),
         point=point,
         device_class=device_class,
+    )
+
+
+def _user_selection_level(point: Key[int]) -> NilanNumberDescription:
+    """The fan level of a user selection: a setting, enabled but hidden, shown as a box, as a unit
+    can hold a level beyond those it can be set to, which a slider has no place for."""
+    return NilanNumberDescription(
+        key=str(point),
+        translation_key=str(point),
+        point=point,
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_visible_default=False,
+        mode=NumberMode.BOX,
     )
 
 
@@ -149,6 +163,11 @@ NUMBERS: tuple[NilanNumberDescription, ...] = (
     _setting(PointKey.MIN_AIR_VOLUME, None),
     _setting(PointKey.MIN_AIR_VOLUME_SUPPLY, None),
     _setting(PointKey.SERVICE_CAPACITY, None),
+    _user_selection_level(PointKey.USER_SELECTION_1_FAN_LEVEL),
+    _user_selection_level(PointKey.USER_SELECTION_2_FAN_LEVEL),
+    _setting(PointKey.USER_SELECTION_1_TIMEOUT, NumberDeviceClass.DURATION, enabled=True),
+    _setting(PointKey.USER_SELECTION_2_TIMEOUT, NumberDeviceClass.DURATION, enabled=True),
+    _setting(PointKey.TEMP_LOW_ROOM_STOP, NumberDeviceClass.TEMPERATURE),
 )
 
 

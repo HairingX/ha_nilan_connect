@@ -31,8 +31,10 @@ from custom_components.nilan_connect.climate import NilanClimate
 from custom_components.nilan_connect.const import DOMAIN
 from custom_components.nilan_connect.data import NilanData
 from custom_components.nilan_connect.entity import describe, usable
+from custom_components.nilan_connect.button import BUTTONS
 from custom_components.nilan_connect.number import NUMBERS, NilanNumber, has_range
-from custom_components.nilan_connect.select import levels
+from custom_components.nilan_connect.select import SELECTS, levels
+from custom_components.nilan_connect.switch import SWITCHES
 
 from .conftest import NAME
 
@@ -68,6 +70,24 @@ EXISTING: dict[tuple[str, str], tuple[bool, bool]] = {
 held them, and whether it was disabled or hidden by default. Their unique ids are the unit's
 name, an underscore, and this. The unit has no extra sensor, so it keeps none of its CO2 or VOC
 entities."""
+
+CONFIG, DIAGNOSTIC = EntityCategory.CONFIG, EntityCategory.DIAGNOSTIC
+
+# (platform, what the unique id ends with): (disabled by default, hidden by default, category)
+FROM_THE_MANUAL: dict[tuple[str, str], tuple[bool, bool, EntityCategory | None]] = {
+    **{("number", key): (False, True, CONFIG) for key in ("user_selection_1_timeout", "user_selection_2_timeout")},
+    ("number", "temp_low_room_stop"): (True, True, CONFIG),
+    ("select", "extra_input"): (False, False, CONFIG),
+    ("sensor", "temp_supply_after_heater"): (False, False, None),
+    **{("sensor", key): (True, False, DIAGNOSTIC) for key in (
+        "installed_option", "output_function", "fire_thermostat_reset", "fire_damper_test_interval",
+        "fire_damper_test_time_ago", "analog_input_voltage", "digital_input_1_active_time")},
+    **{("binary_sensor", key): (True, False, DIAGNOSTIC) for key in (
+        "fire_input_active", "fire_damper_open", "fire_damper_closed", "unit_stop", "sensor_t2_deselected",
+        "fire_input_normally_closed")},
+}
+"""Every entity the rest of the CTS400's Modbus manual adds, whether it is disabled or hidden by
+default, and its category; T7 is the supply air after the heater a CTS602 has too."""
 
 WITHOUT_EXTRA_SENSOR: frozenset[tuple[str, str]] = frozenset({
     ("sensor", "co2_level"), ("sensor", "voc_level"), ("number", "co2_threshold"),
@@ -122,6 +142,17 @@ async def test_an_existing_installation_keeps_every_entity_it_has(
         for entry in er.async_entries_for_config_entry(registry, config_entry.entry_id)
     }
     assert {key: found.get(key) for key in EXISTING} == EXISTING
+    assert {key: found.get(key) for key in FROM_THE_MANUAL} == {
+        key: (disabled, hidden) for key, (disabled, hidden, _) in FROM_THE_MANUAL.items()}
+
+
+async def test_an_entity_the_rest_of_the_manual_adds_is_in_its_category(
+    hass: HomeAssistant, loaded: NilanData
+) -> None:
+    registry = er.async_get(hass)
+    found = {key: registry.async_get(entity_id(hass, *key)) for key in FROM_THE_MANUAL}
+    assert {key: entry.entity_category if entry else None for key, entry in found.items()} == {
+        key: category for key, (_, _, category) in FROM_THE_MANUAL.items()}
 
 
 async def test_a_unit_without_an_extra_sensor_has_no_co2_or_voc_entities(
@@ -460,3 +491,60 @@ async def test_a_level_without_limits_has_no_levels(
     monkeypatch.setattr(client, "select", without_limits)
     with pytest.raises(ValueError):
         levels(client, PointKey.FAN_LEVEL)
+
+
+@pytest.mark.parametrize(
+    ("platform", "key", "state"),
+    [
+        ("number", "user_selection_1_timeout", "0"),
+        ("number", "user_selection_2_timeout", "0"),
+        ("number", "temp_low_room_stop", "0.0"),
+        ("select", "extra_input", "user_selection_2"),
+        ("sensor", "temp_supply_after_heater", "0.0"),
+        ("sensor", "installed_option", "normal"),
+        ("sensor", "output_function", "off"),
+        ("sensor", "fire_thermostat_reset", "manual"),
+        ("sensor", "fire_damper_test_interval", "days_28"),
+        ("sensor", "fire_damper_test_time_ago", "0"),
+        ("sensor", "analog_input_voltage", "3.08"),
+        ("sensor", "digital_input_1_active_time", "0"),
+        *(("binary_sensor", key, STATE_OFF) for key in (
+            "fire_input_active", "fire_damper_open", "fire_damper_closed", "unit_stop", "sensor_t2_deselected",
+            "fire_input_normally_closed")),
+    ],
+)
+async def test_a_real_units_values_from_the_rest_of_the_manual_are_shown(
+    hass: HomeAssistant, entity_registry_enabled_by_default: None, loaded: NilanData, platform: str, key: str,
+    state: str,
+) -> None:
+    assert state_of(hass, platform, key).state == state
+
+
+async def test_an_extra_input_the_manuals_do_not_name_is_unknown_and_not_offered(
+    hass: HomeAssistant, loaded: NilanData, gateway: SimulatedMicroNabtoDevice
+) -> None:
+    """The Modbus manual lets HR 82 reach 3, which neither it nor the software instructions name."""
+    gateway.setpoint_registers[(0, 82)] = 3
+    await refresh(hass, entity_id(hass, "select", "extra_input"))
+    found = state_of(hass, "select", "extra_input")
+    assert found.state == STATE_UNKNOWN
+    assert found.attributes["options"] == ["off", "user_selection_2", "filter_guard"]
+
+
+async def test_choosing_an_extra_input_writes_its_number(
+    hass: HomeAssistant, loaded: NilanData, gateway: SimulatedMicroNabtoDevice
+) -> None:
+    await hass.services.async_call(
+        "select", "select_option", {"entity_id": entity_id(hass, "select", "extra_input"), "option": "filter_guard"},
+        blocking=True,
+    )
+    assert await written(gateway) == [(0, 82, 2)]
+
+
+def test_no_entity_writes_what_a_cts400_only_reads_from_the_rest_of_its_manual() -> None:
+    """Its installer's and fire protection's settings, such as whether the fire input is normally
+    closed."""
+    only_read = {key for (_, key), (_, _, category) in FROM_THE_MANUAL.items() if category is DIAGNOSTIC}
+    writing = {str(d.point) for ds in (NUMBERS, SELECTS, SWITCHES, BUTTONS) for d in ds}
+    assert "fire_input_normally_closed" in only_read
+    assert only_read & writing == set()

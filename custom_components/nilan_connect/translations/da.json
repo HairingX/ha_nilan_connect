@@ -1699,6 +1699,140 @@
             }
           }
         }
+      },
+      "installed_option": {
+        "name": "Installeret tilvalg",
+        "state": {
+          "normal": "Normal",
+          "water_reheat": "Vandeftervarme",
+          "electric_reheat": "Elektrisk eftervarme",
+          "fire_automation": "Brandautomatik"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "output_function": {
+        "name": "Udgangens funktion",
+        "state": {
+          "off": "Fra",
+          "alarm_10v": "Alarm, 10 V",
+          "alarm_0_10v": "Alarm, 0-10 V",
+          "running_10v": "10 V under drift",
+          "user_selection_1": "Brugervalg 1"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_thermostat_reset": {
+        "name": "Nulstilling af brandtermostat",
+        "state": {
+          "manual": "Manuel",
+          "automatic": "Automatisk"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_damper_test_interval": {
+        "name": "Interval for brandspjældtest",
+        "state": {
+          "days_7": "7 dage",
+          "days_14": "14 dage",
+          "days_28": "28 dage"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_damper_test_time_ago": {
+        "name": "Tid siden brandspjældtest",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "analog_input_voltage": {
+        "name": "Spænding på analog indgang",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "digital_input_1_active_time": {
+        "name": "Aktiv tid for digital indgang 1",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level_room_temperature": {
+        "name": "Ventilationstrin for rumtemperatur",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
       }
     },
     "binary_sensor": {
@@ -2474,6 +2608,90 @@
       },
       "aux_relay_r9_active": {
         "name": "Relæ R9",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_input_active": {
+        "name": "Brandindgang",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_damper_open": {
+        "name": "Brandspjæld helt åbent",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_damper_closed": {
+        "name": "Brandspjæld helt lukket",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "unit_stop": {
+        "name": "Stop anlægget",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "sensor_t2_deselected": {
+        "name": "Føler T2 fravalgt",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_input_normally_closed": {
+        "name": "Brandindgang normalt lukket",
         "state_attributes": {
           "certainty": {
             "name": "Sikkerhed",
@@ -3665,6 +3883,76 @@
             }
           }
         }
+      },
+      "user_selection_1_fan_level": {
+        "name": "Ventilationstrin ved brugervalg 1",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "user_selection_2_fan_level": {
+        "name": "Ventilationstrin ved brugervalg 2",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "user_selection_1_timeout": {
+        "name": "Tidsgrænse for brugervalg 1",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "user_selection_2_timeout": {
+        "name": "Efterløbstid for brugervalg 2",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_low_room_stop": {
+        "name": "Stop ved lav rumtemperatur",
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
       }
     },
     "select": {
@@ -4020,6 +4308,25 @@
           "winter": "Vinter",
           "summer": "Sommer",
           "auto": "Auto"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "extra_input": {
+        "name": "Ekstra indgang",
+        "state": {
+          "off": "Fra",
+          "user_selection_2": "Brugervalg 2",
+          "filter_guard": "Filtervagt"
         },
         "state_attributes": {
           "certainty": {
@@ -4659,7 +4966,8 @@
         "unit_months": "{value} måneder",
         "unit_months_one": "{value} måned",
         "unit_rpm": "{value} o/min",
-        "unit_bar": "{value} bar"
+        "unit_bar": "{value} bar",
+        "unit_volt": "{value} V"
       }
     }
   },

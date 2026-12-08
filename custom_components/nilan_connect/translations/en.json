@@ -1699,6 +1699,140 @@
             }
           }
         }
+      },
+      "installed_option": {
+        "name": "Installed option",
+        "state": {
+          "normal": "Normal",
+          "water_reheat": "Water after-heating",
+          "electric_reheat": "Electric after-heating",
+          "fire_automation": "Fire automation"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "output_function": {
+        "name": "Output function",
+        "state": {
+          "off": "Off",
+          "alarm_10v": "Alarm, 10 V",
+          "alarm_0_10v": "Alarm, 0-10 V",
+          "running_10v": "10 V while running",
+          "user_selection_1": "User selection 1"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_thermostat_reset": {
+        "name": "Fire thermostat reset",
+        "state": {
+          "manual": "Manual",
+          "automatic": "Automatic"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_damper_test_interval": {
+        "name": "Fire damper test interval",
+        "state": {
+          "days_7": "7 days",
+          "days_14": "14 days",
+          "days_28": "28 days"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_damper_test_time_ago": {
+        "name": "Time since fire damper test",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "analog_input_voltage": {
+        "name": "Analog input voltage",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "digital_input_1_active_time": {
+        "name": "Digital input 1 active time",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fan_level_room_temperature": {
+        "name": "Fan level for room temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
       }
     },
     "binary_sensor": {
@@ -2474,6 +2608,90 @@
       },
       "aux_relay_r9_active": {
         "name": "Relay R9",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_input_active": {
+        "name": "Fire input",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_damper_open": {
+        "name": "Fire damper fully open",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_damper_closed": {
+        "name": "Fire damper fully closed",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "unit_stop": {
+        "name": "Stop the unit",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "sensor_t2_deselected": {
+        "name": "Sensor T2 deselected",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "fire_input_normally_closed": {
+        "name": "Fire input normally closed",
         "state_attributes": {
           "certainty": {
             "name": "Certainty",
@@ -3665,6 +3883,76 @@
             }
           }
         }
+      },
+      "user_selection_1_fan_level": {
+        "name": "Fan level at user selection 1",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "user_selection_2_fan_level": {
+        "name": "Fan level at user selection 2",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "user_selection_1_timeout": {
+        "name": "User selection 1 timeout",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "user_selection_2_timeout": {
+        "name": "User selection 2 run-on time",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "temp_low_room_stop": {
+        "name": "Stop at low room temperature",
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
       }
     },
     "select": {
@@ -4020,6 +4308,25 @@
           "winter": "Winter",
           "summer": "Summer",
           "auto": "Auto"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          }
+        }
+      },
+      "extra_input": {
+        "name": "Extra input",
+        "state": {
+          "off": "Off",
+          "user_selection_2": "User selection 2",
+          "filter_guard": "Filter guard"
         },
         "state_attributes": {
           "certainty": {
@@ -4659,7 +4966,8 @@
         "unit_months": "{value} months",
         "unit_months_one": "{value} month",
         "unit_rpm": "{value} rpm",
-        "unit_bar": "{value} bar"
+        "unit_bar": "{value} bar",
+        "unit_volt": "{value} V"
       }
     }
   },
