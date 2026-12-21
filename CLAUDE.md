@@ -188,7 +188,10 @@ deleting the branch removes them. Test builds never count as releases. Developme
 tested the same way in CI: with the libraries' branch of the same name, where they have one, in
 place of their pin in `requirements-test.txt`. The pin checks are skipped then, as a library
 built from a branch is no release; instead, the check "Libraries released and pinned" fails until
-the library is released, pinned here and its branch deleted.
+the library is released, pinned here and its branch deleted. Such a pull request is opened as a
+draft, which the check skips, and marked ready once the library is released and pinned; from then
+on the check runs on every push. It is required on `main`, and GitHub merges no draft, so nothing
+is merged or released that points at unreleased code.
 
 ## Branches and pull requests
 

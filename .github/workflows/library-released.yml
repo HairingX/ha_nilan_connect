@@ -2,12 +2,13 @@ name: Library released
 
 # A pull request's tests run with a library's branch of the same name, where it has one, and pass
 # without a release. It is merged only with the libraries the manifest pins, which are released:
-# this fails while a library is still taken from a branch.
+# once it is marked ready, this fails while a library is still taken from a branch.
 #
 # The workflows and the tools are shared by every integration of the owner, from
 # HairingX/workflows; this file is a copy of its template and is checked to stay so.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -20,6 +21,9 @@ defaults:
 jobs:
   released:
     name: Libraries released and pinned
+    # A draft takes a library from its branch while both are developed; the check runs
+    # once the pull request is marked ready, and on every push after that.
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
