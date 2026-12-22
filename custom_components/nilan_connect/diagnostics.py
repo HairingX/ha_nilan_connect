@@ -41,6 +41,8 @@ async def async_get_config_entry_diagnostics(
     """
     client = entry.runtime_data.client
     integration = await async_get_integration(hass, DOMAIN)
+    # A version is read from the package's files, which must not hold up the event loop.
+    libraries = await hass.async_add_executor_job(_library_versions)
     library = dict(client.diagnostics())
     level = library.pop("level")
     writes = library.pop("writes")
@@ -59,7 +61,7 @@ async def async_get_config_entry_diagnostics(
             "polling_disabled": entry.pref_disable_polling,
         },
         "integration_version": None if integration.version is None else str(integration.version),
-        "libraries": {name: _version(name) for name in LIBRARIES},
+        "libraries": libraries,
         "model": client.model.name,
         "identity": dict(client.identity),
         "level": level,
@@ -109,6 +111,11 @@ def _value(client: Client, key: Key[Any], current: DataValue[Any]) -> dict[str, 
         "at": current.timestamp.isoformat(),
         "consecutive_failures": client.consecutive_failures(str(key)),
     }
+
+
+def _library_versions() -> dict[str, str | None]:
+    """The installed version of each of `LIBRARIES`; None for one that is not installed."""
+    return {name: _version(name) for name in LIBRARIES}
 
 
 def _version(name: str) -> str | None:

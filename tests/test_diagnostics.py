@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import threading
 from importlib import metadata
 
 import pytest
@@ -60,6 +61,21 @@ async def test_diagnostics_hold_how_the_gateway_has_answered_and_the_versions(
     assert [gateway[key] for key in breaker] == [False, 0.0, 0, False, 0]
     assert not {"level", "writes", "certainty", "candidates"} & set(gateway)
     assert found["entry"]["polling_disabled"] is False and "options" in found["entry"]
+
+
+async def test_the_library_versions_are_not_read_in_the_event_loop(
+    hass: HomeAssistant, loaded: NilanData, config_entry: MockConfigEntry, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    threads: list[int] = []
+
+    def version(name: str) -> str:
+        threads.append(threading.get_ident())
+        return "1.2.3"
+
+    monkeypatch.setattr(metadata, "version", version)
+    await async_get_config_entry_diagnostics(hass, config_entry)
+    assert threads
+    assert threading.get_ident() not in threads
 
 
 async def test_a_library_not_installed_has_no_version(
