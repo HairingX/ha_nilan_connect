@@ -497,8 +497,8 @@
           }
         }
       },
-      "alarm_history_1": {
-        "name": "Alarmhistorik 1",
+      "last_alarm_1": {
+        "name": "Seneste alarm 1",
         "state": {
           "none": "Ingen alarm",
           "change_filter": "Skift filter",
@@ -539,8 +539,8 @@
           }
         }
       },
-      "alarm_history_2": {
-        "name": "Alarmhistorik 2",
+      "last_alarm_2": {
+        "name": "Seneste alarm 2",
         "state": {
           "none": "Ingen alarm",
           "change_filter": "Skift filter",
@@ -581,8 +581,8 @@
           }
         }
       },
-      "alarm_history_3": {
-        "name": "Alarmhistorik 3",
+      "last_alarm_3": {
+        "name": "Seneste alarm 3",
         "state": {
           "none": "Ingen alarm",
           "change_filter": "Skift filter",
@@ -623,8 +623,8 @@
           }
         }
       },
-      "alarm_history_4": {
-        "name": "Alarmhistorik 4",
+      "last_alarm_4": {
+        "name": "Seneste alarm 4",
         "state": {
           "none": "Ingen alarm",
           "change_filter": "Skift filter",
@@ -665,8 +665,8 @@
           }
         }
       },
-      "alarm_history_5": {
-        "name": "Alarmhistorik 5",
+      "last_alarm_5": {
+        "name": "Seneste alarm 5",
         "state": {
           "none": "Ingen alarm",
           "change_filter": "Skift filter",
@@ -1135,8 +1135,8 @@
           }
         }
       },
-      "info_history_1": {
-        "name": "Infohistorik 1",
+      "last_info_alarm_1": {
+        "name": "Seneste infoalarm 1",
         "state": {
           "none": "Ingen",
           "change_filter": "Skift filter",
@@ -1177,8 +1177,8 @@
           }
         }
       },
-      "info_history_2": {
-        "name": "Infohistorik 2",
+      "last_info_alarm_2": {
+        "name": "Seneste infoalarm 2",
         "state": {
           "none": "Ingen",
           "change_filter": "Skift filter",
@@ -1219,8 +1219,8 @@
           }
         }
       },
-      "info_history_3": {
-        "name": "Infohistorik 3",
+      "last_info_alarm_3": {
+        "name": "Seneste infoalarm 3",
         "state": {
           "none": "Ingen",
           "change_filter": "Skift filter",
@@ -1261,8 +1261,8 @@
           }
         }
       },
-      "info_history_4": {
-        "name": "Infohistorik 4",
+      "last_info_alarm_4": {
+        "name": "Seneste infoalarm 4",
         "state": {
           "none": "Ingen",
           "change_filter": "Skift filter",
@@ -1303,8 +1303,8 @@
           }
         }
       },
-      "info_history_5": {
-        "name": "Infohistorik 5",
+      "last_info_alarm_5": {
+        "name": "Seneste infoalarm 5",
         "state": {
           "none": "Ingen",
           "change_filter": "Skift filter",

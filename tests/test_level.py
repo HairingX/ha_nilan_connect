@@ -261,11 +261,11 @@ async def test_every_entity_of_a_cts400_says_it_is_verified_but_those_the_rest_o
     hass: HomeAssistant, gateway: SimulatedMicroNabtoDevice, entity_registry_enabled_by_default: None
 ) -> None:
     """The rest of the manual's registers were read on a unit, but not matched to what it showed; its
-    info history was seen to move one place when the unit raised its filter alarm."""
+    last info alarms were seen to move one place when the unit raised its filter alarm."""
     entry = _entry(gateway, "documented")
     await _set_up(hass, entry)
     found = {key: _attributes(hass, *key)["certainty"] for key in _entities(hass, entry)}
-    seen = {("sensor", f"info_history_{n}") for n in range(1, 6)}
+    seen = {("sensor", f"last_info_alarm_{n}") for n in range(1, 6)}
     assert found == {key: "reported" if key in FROM_THE_MANUAL.keys() - seen else "verified" for key in found}
     assert set(FROM_THE_MANUAL) <= set(found)
     assert found[("button", PointKey.FILTER_REPLACE_RESET)] == "verified"
@@ -405,8 +405,8 @@ TRIED_ON_A_CTS400: dict[tuple[str, str], tuple[bool, bool, EntityCategory]] = {
     ("sensor", "fan_level_room_temperature"): (True, False, EntityCategory.DIAGNOSTIC),
     ("sensor", "fan_level5_supply_preset"): (False, False, EntityCategory.DIAGNOSTIC),
     ("sensor", "fan_level6_supply_preset"): (False, False, EntityCategory.DIAGNOSTIC),
-    ("sensor", "alarm_history_4"): (False, False, EntityCategory.DIAGNOSTIC),
-    ("sensor", "alarm_history_5"): (False, False, EntityCategory.DIAGNOSTIC),
+    ("sensor", "last_alarm_4"): (False, False, EntityCategory.DIAGNOSTIC),
+    ("sensor", "last_alarm_5"): (False, False, EntityCategory.DIAGNOSTIC),
 }
 """The entities of the CTS400 values a real unit read beyond its manual's range, or at registers
 its manual does not name: whether each is disabled or hidden by default, and its category."""

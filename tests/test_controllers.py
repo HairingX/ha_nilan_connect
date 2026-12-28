@@ -237,13 +237,9 @@ async def test_choosing_a_state_writes_the_units_code_for_it(
         (OPTIMA_314, PointKey.TEMP_BEFORE_CONDENSER, PointKey.TEMP_BEFORE_EVAPORATOR),
         (OPTIMA_301, PointKey.TEMP_ROOM, PointKey.TEMP_ROOM_PANEL),
         (OPTIMA_312, PointKey.TEMP_ROOM, PointKey.TEMP_ROOM_PANEL),
-        (CTS400, PointKey.ALARM_1, PointKey.ALARM_HISTORY_1),
-        (CTS400, PointKey.ALARM_2, PointKey.ALARM_HISTORY_2),
-        (CTS400, PointKey.ALARM_3, PointKey.ALARM_HISTORY_3),
     ],
     indirect=["gateway"],
-    ids=["optima_301_t5", "optima_312_t5", "optima_314_t5", "optima_301_t2", "optima_312_t2", "cts400_alarm_1",
-         "cts400_alarm_2", "cts400_alarm_3"],
+    ids=["optima_301_t5", "optima_312_t5", "optima_314_t5", "optima_301_t2", "optima_312_t2"],
 )
 async def test_the_entity_of_a_renamed_point_keeps_its_entity_id_and_history(
     hass: HomeAssistant, config_entry: MockConfigEntry, old: str, new: str
@@ -275,15 +271,16 @@ async def test_a_renamed_points_old_entity_is_removed_where_its_new_one_exists(
 
 
 @pytest.mark.parametrize("gateway", [CTS400], indirect=True, ids=["cts400"])
-async def test_a_cts400_loses_the_alarm_codes_and_infos_its_histories_replace(
+async def test_a_cts400_loses_the_entities_that_took_its_last_alarms_for_active_ones(
     hass: HomeAssistant, config_entry: MockConfigEntry
 ) -> None:
     config_entry.add_to_hass(hass)
-    replaced = [f"alarm_{n}_{kind}" for n in (1, 2, 3) for kind in ("code", "info")]
-    for key in replaced:
+    lost = [f"alarm_{n}{kind}" for n in (1, 2, 3) for kind in ("", "_code", "_info")]
+    for key in lost:
         _registered(hass, config_entry, "sensor", key)
     await _set_up(hass, config_entry)
-    assert [_entity(hass, "sensor", key) for key in replaced] == [None] * 6
+    assert [_entity(hass, "sensor", key) for key in lost] == [None] * 9
+    assert _entity(hass, "sensor", PointKey.LAST_ALARM_1) is not None
     await _unload(hass, config_entry)
 
 
@@ -307,7 +304,7 @@ async def test_a_time_in_the_diagnostics_is_in_iso_8601(
 async def test_a_cts602_keeps_its_temperatures_before_the_condenser_and_of_the_room(
     hass: HomeAssistant, config_entry: MockConfigEntry
 ) -> None:
-    """Only an Optima's T5 and T2, and a CTS400's alarms, were renamed."""
+    """Only an Optima's T5 and T2 were renamed."""
     config_entry.add_to_hass(hass)
     kept = [_registered(hass, config_entry, "sensor", key)
             for key in (PointKey.TEMP_BEFORE_CONDENSER, PointKey.TEMP_ROOM)]

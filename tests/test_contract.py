@@ -27,7 +27,7 @@ from custom_components.nilan_connect.data import NilanData
 from custom_components.nilan_connect.entity import NilanEntityDescription, state_name
 from custom_components.nilan_connect.number import NUMBERS
 from custom_components.nilan_connect.select import SELECTS
-from custom_components.nilan_connect.sensor import ATTR_CODE, EFFICIENCY, HISTORY, HISTORY_CODES, SENSORS, UNKNOWN_CODE
+from custom_components.nilan_connect.sensor import ATTR_CODE, EFFICIENCY, LAST_ALARMS, LAST_ALARM_CODES, SENSORS, UNKNOWN_CODE
 from custom_components.nilan_connect.switch import SWITCHES
 from custom_components.nilan_connect.units import HA_UNITS
 
@@ -39,14 +39,14 @@ PLATFORMS: dict[str, tuple[NilanEntityDescription, ...]] = {
     "button": BUTTONS,
     "number": NUMBERS,
     "select": SELECTS,
-    "sensor": (*SENSORS, *HISTORY),
+    "sensor": (*SENSORS, *LAST_ALARMS),
     "switch": SWITCHES,
 }
 
 NOT_AN_ENTITY: dict[str, str] = {
     str(key): "the controller's clock has no time zone, which a timestamp needs"
     for key in (PointKey.ALARM_1_TIME, PointKey.ALARM_2_TIME, PointKey.ALARM_3_TIME)
-} | {str(key): "an attribute of the entity that names it" for key in HISTORY_CODES}
+} | {str(key): "an attribute of the entity that names it" for key in LAST_ALARM_CODES}
 """Library points that are no entity, with the reason."""
 
 
@@ -112,10 +112,10 @@ def test_every_entity_has_a_name(platform: str) -> None:
 
 
 @pytest.mark.parametrize("language", ["en", "da"])
-def test_a_historys_every_state_and_its_code_have_a_name(loaded: NilanData, language: str) -> None:
+def test_a_last_alarms_every_state_and_its_code_have_a_name(loaded: NilanData, language: str) -> None:
     names = _translations(language)["entity"]["sensor"]
-    known = {state_name(state) for state in loaded.client.points[PointKey.INFO_HISTORY_1].states}
-    for description in HISTORY:
+    known = {state_name(state) for state in loaded.client.points[PointKey.LAST_INFO_ALARM_1].states}
+    for description in LAST_ALARMS:
         assert set(names[str(description.point)]["state"]) == known | {UNKNOWN_CODE}
         assert names[str(description.point)]["state_attributes"][ATTR_CODE]["name"]
 
