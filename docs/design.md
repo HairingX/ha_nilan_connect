@@ -302,8 +302,13 @@ unavailable.
   an Optima 270's gateway does not take writes to the fans' speeds at each level, which other
   units write. Its description is marked `read_only`; both entities have the same unique id, on
   different platforms, and the unit's model says which one it has.
-- An alarm code and its info are numbers without an order, so they have no state class and no
-  long-term statistics.
+- An alarm code is a number without an order, so it has no state class and no long-term statistics.
+- A CTS400 keeps two lists of what it has raised, its last alarms and its last info alarms, which say
+  nothing of what is active now: `alarm_status` and `filter_ok` do. Each place is one diagnostic
+  sensor, 1 the latest, that shows the alarm by its name and has the unit's own number as the
+  attribute `code`. They are named as Home Assistant's own integrations name a past alarm, "Last
+  alarm", and as Nilan's software instructions name the two lists, alarms and info alarms.
+  A number no name is known for is the state `unknown_code`, so that it is told from a place not read.
 - The heat recovery efficiency is the supply side's temperature ratio,
   (supply - outdoor) / (extract - outdoor) x 100: EN 308's temperature ratio, as Czech Technical
   University's course "Ventilation 7. Air to Air Heat Recovery" gives it (page 2), and as Svensk

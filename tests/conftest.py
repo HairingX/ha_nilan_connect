@@ -26,7 +26,8 @@ REGISTERS: dict[str, dict[str, int]] = json.loads(
     (Path(__file__).parent / "cts400_registers.json").read_text(encoding="utf-8")
 )
 """Every register the CTS400 manual lists, as a real unit answered them on 2026-09-27, its
-bypass open and its filter alarm active."""
+bypass open and its filter alarm active; and datapoints 54, 55, 59 and 60, which it does not list,
+as the same unit answered them on 2026-12-28, its filter alarm active."""
 
 CTS400 = {
     "device_number": 72280,

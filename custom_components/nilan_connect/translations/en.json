@@ -229,20 +229,6 @@
           }
         }
       },
-      "alarm_1_info": {
-        "name": "Alarm info 1",
-        "state_attributes": {
-          "certainty": {
-            "name": "Certainty",
-            "state": {
-              "verified": "Verified",
-              "reported": "Documented",
-              "inferred": "Inferred",
-              "test-candidate": "Test"
-            }
-          }
-        }
-      },
       "alarm_2": {
         "name": "Alarm 2",
         "state": {
@@ -365,20 +351,6 @@
       },
       "alarm_2_code": {
         "name": "Alarm code 2",
-        "state_attributes": {
-          "certainty": {
-            "name": "Certainty",
-            "state": {
-              "verified": "Verified",
-              "reported": "Documented",
-              "inferred": "Inferred",
-              "test-candidate": "Test"
-            }
-          }
-        }
-      },
-      "alarm_2_info": {
-        "name": "Alarm info 2",
         "state_attributes": {
           "certainty": {
             "name": "Certainty",
@@ -525,8 +497,33 @@
           }
         }
       },
-      "alarm_3_info": {
-        "name": "Alarm info 3",
+      "last_alarm_1": {
+        "name": "Last alarm 1",
+        "state": {
+          "none": "No alarm",
+          "change_filter": "Change filter",
+          "emergency_stop": "Emergency stop",
+          "defrost_timeout_exchanger": "De-icing took too long (exchanger)",
+          "humidity_sensor_error": "Humidity sensor error",
+          "co2_sensor_error": "CO2 sensor error",
+          "afterheat_frost_thermostat_error": "After-heating frost thermostat error",
+          "afterheat_frost_risk": "Risk of frost in after-heating",
+          "afterheat_frost": "Frost in after-heating",
+          "fire": "Fire",
+          "fire_input": "Fire input",
+          "room_temperature_low": "Room temperature low",
+          "sensor_t1_open": "Sensor T1 disconnected",
+          "sensor_t2_open": "Sensor T2 disconnected",
+          "sensor_t3_open": "Sensor T3 disconnected",
+          "sensor_t4_open": "Sensor T4 disconnected",
+          "sensor_t7_open": "Sensor T7 disconnected",
+          "sensor_t1_short": "Sensor T1 short-circuited",
+          "sensor_t2_short": "Sensor T2 short-circuited",
+          "sensor_t3_short": "Sensor T3 short-circuited",
+          "sensor_t4_short": "Sensor T4 short-circuited",
+          "sensor_t7_short": "Sensor T7 short-circuited",
+          "unknown_code": "Unknown code"
+        },
         "state_attributes": {
           "certainty": {
             "name": "Certainty",
@@ -536,6 +533,177 @@
               "inferred": "Inferred",
               "test-candidate": "Test"
             }
+          },
+          "code": {
+            "name": "Code"
+          }
+        }
+      },
+      "last_alarm_2": {
+        "name": "Last alarm 2",
+        "state": {
+          "none": "No alarm",
+          "change_filter": "Change filter",
+          "emergency_stop": "Emergency stop",
+          "defrost_timeout_exchanger": "De-icing took too long (exchanger)",
+          "humidity_sensor_error": "Humidity sensor error",
+          "co2_sensor_error": "CO2 sensor error",
+          "afterheat_frost_thermostat_error": "After-heating frost thermostat error",
+          "afterheat_frost_risk": "Risk of frost in after-heating",
+          "afterheat_frost": "Frost in after-heating",
+          "fire": "Fire",
+          "fire_input": "Fire input",
+          "room_temperature_low": "Room temperature low",
+          "sensor_t1_open": "Sensor T1 disconnected",
+          "sensor_t2_open": "Sensor T2 disconnected",
+          "sensor_t3_open": "Sensor T3 disconnected",
+          "sensor_t4_open": "Sensor T4 disconnected",
+          "sensor_t7_open": "Sensor T7 disconnected",
+          "sensor_t1_short": "Sensor T1 short-circuited",
+          "sensor_t2_short": "Sensor T2 short-circuited",
+          "sensor_t3_short": "Sensor T3 short-circuited",
+          "sensor_t4_short": "Sensor T4 short-circuited",
+          "sensor_t7_short": "Sensor T7 short-circuited",
+          "unknown_code": "Unknown code"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Code"
+          }
+        }
+      },
+      "last_alarm_3": {
+        "name": "Last alarm 3",
+        "state": {
+          "none": "No alarm",
+          "change_filter": "Change filter",
+          "emergency_stop": "Emergency stop",
+          "defrost_timeout_exchanger": "De-icing took too long (exchanger)",
+          "humidity_sensor_error": "Humidity sensor error",
+          "co2_sensor_error": "CO2 sensor error",
+          "afterheat_frost_thermostat_error": "After-heating frost thermostat error",
+          "afterheat_frost_risk": "Risk of frost in after-heating",
+          "afterheat_frost": "Frost in after-heating",
+          "fire": "Fire",
+          "fire_input": "Fire input",
+          "room_temperature_low": "Room temperature low",
+          "sensor_t1_open": "Sensor T1 disconnected",
+          "sensor_t2_open": "Sensor T2 disconnected",
+          "sensor_t3_open": "Sensor T3 disconnected",
+          "sensor_t4_open": "Sensor T4 disconnected",
+          "sensor_t7_open": "Sensor T7 disconnected",
+          "sensor_t1_short": "Sensor T1 short-circuited",
+          "sensor_t2_short": "Sensor T2 short-circuited",
+          "sensor_t3_short": "Sensor T3 short-circuited",
+          "sensor_t4_short": "Sensor T4 short-circuited",
+          "sensor_t7_short": "Sensor T7 short-circuited",
+          "unknown_code": "Unknown code"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Code"
+          }
+        }
+      },
+      "last_alarm_4": {
+        "name": "Last alarm 4",
+        "state": {
+          "none": "No alarm",
+          "change_filter": "Change filter",
+          "emergency_stop": "Emergency stop",
+          "defrost_timeout_exchanger": "De-icing took too long (exchanger)",
+          "humidity_sensor_error": "Humidity sensor error",
+          "co2_sensor_error": "CO2 sensor error",
+          "afterheat_frost_thermostat_error": "After-heating frost thermostat error",
+          "afterheat_frost_risk": "Risk of frost in after-heating",
+          "afterheat_frost": "Frost in after-heating",
+          "fire": "Fire",
+          "fire_input": "Fire input",
+          "room_temperature_low": "Room temperature low",
+          "sensor_t1_open": "Sensor T1 disconnected",
+          "sensor_t2_open": "Sensor T2 disconnected",
+          "sensor_t3_open": "Sensor T3 disconnected",
+          "sensor_t4_open": "Sensor T4 disconnected",
+          "sensor_t7_open": "Sensor T7 disconnected",
+          "sensor_t1_short": "Sensor T1 short-circuited",
+          "sensor_t2_short": "Sensor T2 short-circuited",
+          "sensor_t3_short": "Sensor T3 short-circuited",
+          "sensor_t4_short": "Sensor T4 short-circuited",
+          "sensor_t7_short": "Sensor T7 short-circuited",
+          "unknown_code": "Unknown code"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Code"
+          }
+        }
+      },
+      "last_alarm_5": {
+        "name": "Last alarm 5",
+        "state": {
+          "none": "No alarm",
+          "change_filter": "Change filter",
+          "emergency_stop": "Emergency stop",
+          "defrost_timeout_exchanger": "De-icing took too long (exchanger)",
+          "humidity_sensor_error": "Humidity sensor error",
+          "co2_sensor_error": "CO2 sensor error",
+          "afterheat_frost_thermostat_error": "After-heating frost thermostat error",
+          "afterheat_frost_risk": "Risk of frost in after-heating",
+          "afterheat_frost": "Frost in after-heating",
+          "fire": "Fire",
+          "fire_input": "Fire input",
+          "room_temperature_low": "Room temperature low",
+          "sensor_t1_open": "Sensor T1 disconnected",
+          "sensor_t2_open": "Sensor T2 disconnected",
+          "sensor_t3_open": "Sensor T3 disconnected",
+          "sensor_t4_open": "Sensor T4 disconnected",
+          "sensor_t7_open": "Sensor T7 disconnected",
+          "sensor_t1_short": "Sensor T1 short-circuited",
+          "sensor_t2_short": "Sensor T2 short-circuited",
+          "sensor_t3_short": "Sensor T3 short-circuited",
+          "sensor_t4_short": "Sensor T4 short-circuited",
+          "sensor_t7_short": "Sensor T7 short-circuited",
+          "unknown_code": "Unknown code"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Code"
           }
         }
       },
@@ -964,6 +1132,216 @@
               "inferred": "Inferred",
               "test-candidate": "Test"
             }
+          }
+        }
+      },
+      "last_info_alarm_1": {
+        "name": "Last info alarm 1",
+        "state": {
+          "none": "None",
+          "change_filter": "Change filter",
+          "emergency_stop": "Emergency stop",
+          "defrost_timeout_exchanger": "De-icing took too long (exchanger)",
+          "humidity_sensor_error": "Humidity sensor error",
+          "co2_sensor_error": "CO2 sensor error",
+          "afterheat_frost_thermostat_error": "After-heating frost thermostat error",
+          "afterheat_frost_risk": "Risk of frost in after-heating",
+          "afterheat_frost": "Frost in after-heating",
+          "fire": "Fire",
+          "fire_input": "Fire input",
+          "room_temperature_low": "Room temperature low",
+          "sensor_t1_open": "Sensor T1 disconnected",
+          "sensor_t2_open": "Sensor T2 disconnected",
+          "sensor_t3_open": "Sensor T3 disconnected",
+          "sensor_t4_open": "Sensor T4 disconnected",
+          "sensor_t7_open": "Sensor T7 disconnected",
+          "sensor_t1_short": "Sensor T1 short-circuited",
+          "sensor_t2_short": "Sensor T2 short-circuited",
+          "sensor_t3_short": "Sensor T3 short-circuited",
+          "sensor_t4_short": "Sensor T4 short-circuited",
+          "sensor_t7_short": "Sensor T7 short-circuited",
+          "unknown_code": "Unknown code"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Code"
+          }
+        }
+      },
+      "last_info_alarm_2": {
+        "name": "Last info alarm 2",
+        "state": {
+          "none": "None",
+          "change_filter": "Change filter",
+          "emergency_stop": "Emergency stop",
+          "defrost_timeout_exchanger": "De-icing took too long (exchanger)",
+          "humidity_sensor_error": "Humidity sensor error",
+          "co2_sensor_error": "CO2 sensor error",
+          "afterheat_frost_thermostat_error": "After-heating frost thermostat error",
+          "afterheat_frost_risk": "Risk of frost in after-heating",
+          "afterheat_frost": "Frost in after-heating",
+          "fire": "Fire",
+          "fire_input": "Fire input",
+          "room_temperature_low": "Room temperature low",
+          "sensor_t1_open": "Sensor T1 disconnected",
+          "sensor_t2_open": "Sensor T2 disconnected",
+          "sensor_t3_open": "Sensor T3 disconnected",
+          "sensor_t4_open": "Sensor T4 disconnected",
+          "sensor_t7_open": "Sensor T7 disconnected",
+          "sensor_t1_short": "Sensor T1 short-circuited",
+          "sensor_t2_short": "Sensor T2 short-circuited",
+          "sensor_t3_short": "Sensor T3 short-circuited",
+          "sensor_t4_short": "Sensor T4 short-circuited",
+          "sensor_t7_short": "Sensor T7 short-circuited",
+          "unknown_code": "Unknown code"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Code"
+          }
+        }
+      },
+      "last_info_alarm_3": {
+        "name": "Last info alarm 3",
+        "state": {
+          "none": "None",
+          "change_filter": "Change filter",
+          "emergency_stop": "Emergency stop",
+          "defrost_timeout_exchanger": "De-icing took too long (exchanger)",
+          "humidity_sensor_error": "Humidity sensor error",
+          "co2_sensor_error": "CO2 sensor error",
+          "afterheat_frost_thermostat_error": "After-heating frost thermostat error",
+          "afterheat_frost_risk": "Risk of frost in after-heating",
+          "afterheat_frost": "Frost in after-heating",
+          "fire": "Fire",
+          "fire_input": "Fire input",
+          "room_temperature_low": "Room temperature low",
+          "sensor_t1_open": "Sensor T1 disconnected",
+          "sensor_t2_open": "Sensor T2 disconnected",
+          "sensor_t3_open": "Sensor T3 disconnected",
+          "sensor_t4_open": "Sensor T4 disconnected",
+          "sensor_t7_open": "Sensor T7 disconnected",
+          "sensor_t1_short": "Sensor T1 short-circuited",
+          "sensor_t2_short": "Sensor T2 short-circuited",
+          "sensor_t3_short": "Sensor T3 short-circuited",
+          "sensor_t4_short": "Sensor T4 short-circuited",
+          "sensor_t7_short": "Sensor T7 short-circuited",
+          "unknown_code": "Unknown code"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Code"
+          }
+        }
+      },
+      "last_info_alarm_4": {
+        "name": "Last info alarm 4",
+        "state": {
+          "none": "None",
+          "change_filter": "Change filter",
+          "emergency_stop": "Emergency stop",
+          "defrost_timeout_exchanger": "De-icing took too long (exchanger)",
+          "humidity_sensor_error": "Humidity sensor error",
+          "co2_sensor_error": "CO2 sensor error",
+          "afterheat_frost_thermostat_error": "After-heating frost thermostat error",
+          "afterheat_frost_risk": "Risk of frost in after-heating",
+          "afterheat_frost": "Frost in after-heating",
+          "fire": "Fire",
+          "fire_input": "Fire input",
+          "room_temperature_low": "Room temperature low",
+          "sensor_t1_open": "Sensor T1 disconnected",
+          "sensor_t2_open": "Sensor T2 disconnected",
+          "sensor_t3_open": "Sensor T3 disconnected",
+          "sensor_t4_open": "Sensor T4 disconnected",
+          "sensor_t7_open": "Sensor T7 disconnected",
+          "sensor_t1_short": "Sensor T1 short-circuited",
+          "sensor_t2_short": "Sensor T2 short-circuited",
+          "sensor_t3_short": "Sensor T3 short-circuited",
+          "sensor_t4_short": "Sensor T4 short-circuited",
+          "sensor_t7_short": "Sensor T7 short-circuited",
+          "unknown_code": "Unknown code"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Code"
+          }
+        }
+      },
+      "last_info_alarm_5": {
+        "name": "Last info alarm 5",
+        "state": {
+          "none": "None",
+          "change_filter": "Change filter",
+          "emergency_stop": "Emergency stop",
+          "defrost_timeout_exchanger": "De-icing took too long (exchanger)",
+          "humidity_sensor_error": "Humidity sensor error",
+          "co2_sensor_error": "CO2 sensor error",
+          "afterheat_frost_thermostat_error": "After-heating frost thermostat error",
+          "afterheat_frost_risk": "Risk of frost in after-heating",
+          "afterheat_frost": "Frost in after-heating",
+          "fire": "Fire",
+          "fire_input": "Fire input",
+          "room_temperature_low": "Room temperature low",
+          "sensor_t1_open": "Sensor T1 disconnected",
+          "sensor_t2_open": "Sensor T2 disconnected",
+          "sensor_t3_open": "Sensor T3 disconnected",
+          "sensor_t4_open": "Sensor T4 disconnected",
+          "sensor_t7_open": "Sensor T7 disconnected",
+          "sensor_t1_short": "Sensor T1 short-circuited",
+          "sensor_t2_short": "Sensor T2 short-circuited",
+          "sensor_t3_short": "Sensor T3 short-circuited",
+          "sensor_t4_short": "Sensor T4 short-circuited",
+          "sensor_t7_short": "Sensor T7 short-circuited",
+          "unknown_code": "Unknown code"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Certainty",
+            "state": {
+              "verified": "Verified",
+              "reported": "Documented",
+              "inferred": "Inferred",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Code"
           }
         }
       },

@@ -16,11 +16,12 @@ from homeassistant.const import (
     STATE_UNKNOWN,
     EntityCategory,
 )
-from homeassistant.core import HomeAssistant, State
+from homeassistant.core import Event, EventStateChangedData, HomeAssistant, State, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_component import EntityComponent
+from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 from nilan_connect import Client, DataValue, Point, PointKey, Quality, WriteRange
@@ -58,7 +59,6 @@ EXISTING: dict[tuple[str, str], tuple[bool, bool]] = {
         "humidity_low_threshold")},
     ("number", "temp_target"): (False, False),
     ("select", "fan_level"): (False, True),
-    **{("sensor", f"alarm_{n}_{kind}"): (True, False) for n in (1, 2, 3) for kind in ("code", "info")},
     **{("sensor", key): (False, False) for key in (
         "efficiency", "fan_dutycycle_extract", "fan_dutycycle_supply",
         "fan_level_current", "filter_replace_time_ago", "filter_replace_time_remain", "humidity",
@@ -69,7 +69,8 @@ EXISTING: dict[tuple[str, str], tuple[bool, bool]] = {
 """Every entity a CTS400 had with Nilan Connect before this integration, as its entity registry
 held them, and whether it was disabled or hidden by default. Their unique ids are the unit's
 name, an underscore, and this. The unit has no extra sensor, so it keeps none of its CO2 or VOC
-entities."""
+entities. Its alarm codes and alarm infos are left out: they were taken for active alarms, and
+are the last ones, whose entities name them."""
 
 CONFIG, DIAGNOSTIC = EntityCategory.CONFIG, EntityCategory.DIAGNOSTIC
 
@@ -78,6 +79,8 @@ FROM_THE_MANUAL: dict[tuple[str, str], tuple[bool, bool, EntityCategory | None]]
     **{("number", key): (False, True, CONFIG) for key in ("user_selection_1_timeout", "user_selection_2_timeout")},
     ("number", "temp_low_room_stop"): (True, True, CONFIG),
     ("select", "extra_input"): (False, False, CONFIG),
+    **{("sensor", key): (False, False, DIAGNOSTIC) for key in (
+        *(f"last_alarm_{n}" for n in range(1, 4)), *(f"last_info_alarm_{n}" for n in range(1, 6)))},
     **{("sensor", key): (True, False, DIAGNOSTIC) for key in (
         "installed_option", "output_function", "fire_thermostat_reset", "fire_damper_test_interval",
         "fire_damper_test_time_ago", "analog_input_voltage", "digital_input_1_active_time")},
@@ -86,8 +89,8 @@ FROM_THE_MANUAL: dict[tuple[str, str], tuple[bool, bool, EntityCategory | None]]
         "fire_input_normally_closed")},
 }
 """Every entity the rest of the CTS400's Modbus manual adds, whether it is disabled or hidden by
-default, and its category. T7, the supply air after the heater, is not among them: the unit has no
-after-heating element, so it has none."""
+default, and its category; of the last info alarms, the two it does not name too. T7, the supply air
+after the heater, is not among them: the unit has no after-heating element, so it has none."""
 
 WITHOUT_EXTRA_SENSOR: frozenset[tuple[str, str]] = frozenset({
     ("sensor", "co2_level"), ("sensor", "voc_level"), ("number", "co2_threshold"),
@@ -205,6 +208,52 @@ async def test_a_real_units_values_are_shown(
 ) -> None:
     """The filter entity is a problem, on, while the filter must be changed."""
     assert state_of(hass, platform, key).state == state
+
+
+@pytest.mark.parametrize(
+    ("key", "state", "code"),
+    [("last_alarm_1", "none", 0), ("last_info_alarm_1", "change_filter", 1), ("last_info_alarm_4", "change_filter", 1),
+     ("last_info_alarm_5", "defrost_timeout_exchanger", 15)],
+)
+async def test_a_last_alarm_is_named_and_gives_its_code(
+    hass: HomeAssistant, loaded: NilanData, key: str, state: str, code: int
+) -> None:
+    shown = state_of(hass, "sensor", key)
+    assert (shown.state, shown.attributes["code"]) == (state, code)
+    assert shown.attributes["certainty"] == ("reported" if key.startswith("last_alarm") else "verified")
+
+
+async def test_a_last_alarms_name_and_code_change_together(
+    hass: HomeAssistant, loaded: NilanData, gateway: SimulatedMicroNabtoDevice
+) -> None:
+    """An automation started by the change reads the code of what it was started by."""
+    place = entity_id(hass, "sensor", "last_info_alarm_5")
+    seen: list[tuple[str, int]] = []
+
+    @callback
+    def changed(event: Event[EventStateChangedData]) -> None:
+        if (new := event.data["new_state"]) is not None:
+            seen.append((new.state, new.attributes["code"]))
+
+    stop = async_track_state_change_event(hass, place, changed)
+    for code in (1, 99, 16):
+        gateway.datapoint_registers[(0, 60)] = code
+        await loaded.client.refresh([PointKey.LAST_INFO_ALARM_5, PointKey.LAST_INFO_ALARM_5_CODE])
+        await hass.async_block_till_done()
+    stop()
+    assert seen == [("change_filter", 1), ("unknown_code", 99), ("sensor_t1_open", 16)]
+
+
+async def test_a_last_alarms_code_no_alarm_is_known_for_is_an_unknown_code_with_its_number(
+    hass: HomeAssistant, loaded: NilanData, gateway: SimulatedMicroNabtoDevice
+) -> None:
+    place = entity_id(hass, "sensor", "last_alarm_1")
+    for code in (30, 31):
+        gateway.datapoint_registers[(0, 51)] = code
+        await refresh(hass, place)
+        shown = state_of(hass, "sensor", "last_alarm_1")
+        assert (shown.state, shown.attributes["code"]) == ("unknown_code", code)
+        assert shown.state in shown.attributes["options"]
 
 
 async def test_the_efficiency_is_the_supply_sides_temperature_ratio(

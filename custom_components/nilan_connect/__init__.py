@@ -55,7 +55,7 @@ from .mapping import remove_mappings
 from .value_tests import remove_value_tests
 from .number import NUMBERS
 from .select import SELECTS
-from .sensor import EFFICIENCY, EFFICIENCY_FROM, SENSORS
+from .sensor import EFFICIENCY, EFFICIENCY_FROM, LAST_ALARMS, SENSORS
 from .switch import SWITCHES
 
 _LOGGER = logging.getLogger(__name__)
@@ -92,7 +92,7 @@ DESCRIBED: dict[str, tuple[NilanEntityDescription, ...]] = {
     Platform.BUTTON: BUTTONS,
     Platform.NUMBER: NUMBERS,
     Platform.SELECT: SELECTS,
-    Platform.SENSOR: SENSORS,
+    Platform.SENSOR: (*SENSORS, *LAST_ALARMS),
     Platform.SWITCH: SWITCHES,
 }
 """The entity of each point, by platform."""

@@ -32,7 +32,7 @@ from custom_components.nilan_connect.data import NilanData
 from custom_components.nilan_connect.diagnostics import async_get_config_entry_diagnostics
 from custom_components.nilan_connect.sensor import EFFICIENCY
 
-from .conftest import GATEWAY_ID, NAME, entry_data, simulated_gateway
+from .conftest import CTS400, GATEWAY_ID, NAME, entry_data, simulated_gateway
 
 SETPOINT_WRITE = 0x2B
 
@@ -267,6 +267,20 @@ async def test_a_renamed_points_old_entity_is_removed_where_its_new_one_exists(
     assert registry.async_get(old.entity_id) is None
     kept = registry.async_get(new.entity_id)
     assert kept is not None and kept.unique_id == f"{NAME}_{PointKey.TEMP_ROOM_PANEL}"
+    await _unload(hass, config_entry)
+
+
+@pytest.mark.parametrize("gateway", [CTS400], indirect=True, ids=["cts400"])
+async def test_a_cts400_loses_the_entities_that_took_its_last_alarms_for_active_ones(
+    hass: HomeAssistant, config_entry: MockConfigEntry
+) -> None:
+    config_entry.add_to_hass(hass)
+    lost = [f"alarm_{n}{kind}" for n in (1, 2, 3) for kind in ("", "_code", "_info")]
+    for key in lost:
+        _registered(hass, config_entry, "sensor", key)
+    await _set_up(hass, config_entry)
+    assert [_entity(hass, "sensor", key) for key in lost] == [None] * 9
+    assert _entity(hass, "sensor", PointKey.LAST_ALARM_1) is not None
     await _unload(hass, config_entry)
 
 
