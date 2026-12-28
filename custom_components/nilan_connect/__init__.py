@@ -18,6 +18,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from nilan_connect import (
     MODELS,
+    CTS400,
     OPTIMA_301,
     OPTIMA_312,
     OPTIMA_314,
@@ -55,7 +56,7 @@ from .mapping import remove_mappings
 from .value_tests import remove_value_tests
 from .number import NUMBERS
 from .select import SELECTS
-from .sensor import EFFICIENCY, EFFICIENCY_FROM, SENSORS
+from .sensor import EFFICIENCY, EFFICIENCY_FROM, HISTORY, SENSORS
 from .switch import SWITCHES
 
 _LOGGER = logging.getLogger(__name__)
@@ -83,6 +84,14 @@ RENAMED: tuple[tuple[frozenset[str], Platform, Key[Any], Key[Any]], ...] = (
         PointKey.TEMP_ROOM,
         PointKey.TEMP_ROOM_PANEL,
     ),
+    *(
+        (frozenset({CTS400.name}), Platform.SENSOR, old, new)
+        for old, new in (
+            (PointKey.ALARM_1, PointKey.ALARM_HISTORY_1),
+            (PointKey.ALARM_2, PointKey.ALARM_HISTORY_2),
+            (PointKey.ALARM_3, PointKey.ALARM_HISTORY_3),
+        )
+    ),
 )
 """The points the models of these names give a new key, on the same platform, for the same
 register and meaning: on those models, the entity of the old key becomes the new key's."""
@@ -92,7 +101,7 @@ DESCRIBED: dict[str, tuple[NilanEntityDescription, ...]] = {
     Platform.BUTTON: BUTTONS,
     Platform.NUMBER: NUMBERS,
     Platform.SELECT: SELECTS,
-    Platform.SENSOR: SENSORS,
+    Platform.SENSOR: (*SENSORS, *HISTORY),
     Platform.SWITCH: SWITCHES,
 }
 """The entity of each point, by platform."""

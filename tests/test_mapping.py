@@ -210,7 +210,7 @@ async def test_a_unit_is_scanned_tested_and_commented_register_by_register_and_e
     found = await _read(hass, await _options(hass).async_configure(start["flow_id"], {"fitted": " a heat pump "}))
     assert (found.get("step_id"), found.get("menu_options")) == ("map_found", ["map_reading", "map_test", "map_send"])
     assert found.get("description_placeholders") == {"unit": "Nilan CTS 400",
-        "found": "- datapoints: 45 answered, 21 not 0, 255 absent\n- setpoints: 47 answered, 33 not 0, 253 absent"}
+        "found": "- datapoints: 49 answered, 23 not 0, 251 absent\n- setpoints: 47 answered, 33 not 0, 253 absent"}
 
     result = await _test(hass, found["flow_id"], "Bypass closed", "switch",
                          lambda: gateway.datapoint_registers.update({(0, 23): 0, (0, 28): 170, (0, 79): 1}))
@@ -276,7 +276,7 @@ async def test_a_gateway_that_answers_every_address_is_told_by_how_many_are_not_
     found = await _scanned(hass, config_entry)
     first = len(gateway.commands)
     assert found.get("description_placeholders") == {"unit": "Nilan CTS 400",
-        "found": "- datapoints: 300 answered, 21 not 0, 0 absent\n- setpoints: 300 answered, 33 not 0, 0 absent"}
+        "found": "- datapoints: 300 answered, 23 not 0, 0 absent\n- setpoints: 300 answered, 33 not 0, 0 absent"}
     gateway.commands.clear()
     await _test(hass, found["flow_id"], "Nothing")
     reads = [command for command in gateway.commands if command.code in (DATAPOINT_READ, SETPOINT_READ)]
@@ -449,7 +449,7 @@ async def test_in_danish_the_guide_names_the_spaces_in_danish_and_stores_them_by
     hass.config.language = "da"
     found = await _scanned(hass, config_entry)
     assert (found.get("description_placeholders") or {})["found"] == (
-        "- datapunkter: 45 svarede, 21 forskellige fra 0, 255 findes ikke\n"
+        "- datapunkter: 49 svarede, 23 forskellige fra 0, 251 findes ikke\n"
         "- setpunkter: 47 svarede, 33 forskellige fra 0, 253 findes ikke")
     changed = sorted(address for _, address in gateway.setpoint_registers)[:REGISTER_FIELDS + 1]
     registers = gateway.setpoint_registers
@@ -499,7 +499,7 @@ async def test_all_values_are_shown_page_by_page_without_reading_the_unit(
     shown = first.get("description_placeholders") or {}
     assert (shown["page"], shown["pages"]) == ("1", "2")
     rows = shown["values"].splitlines()
-    assert len(rows) == min(VALUES_PER_PAGE, 45)
+    assert len(rows) == min(VALUES_PER_PAGE, 49)
     assert "- datapoint 28: 164 · Supply air temperature" in rows and "- datapoint 79: 0 · unknown" in rows
     second = await _go(hass, first["flow_id"], "map_values_next")
     assert second.get("menu_options") == ["map_values_previous", "map_values_back"]

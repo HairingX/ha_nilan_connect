@@ -16,13 +16,19 @@ from homeassistant.components.sensor import (
 from homeassistant.const import EntityCategory, UnitOfRatio
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-from nilan_connect import Key, PointKey
+from nilan_connect import Alarm, Key, PointKey
 
 from .data import NilanConfigEntry, NilanData
 from .entity import NilanEntity, NilanEntityDescription, NilanPointEntity, describe, state_name
 from .units import ha_unit
 
 PARALLEL_UPDATES = 0
+
+ATTR_CODE = "code"
+"""The state attribute holding the unit's own number for what an entity shows by name."""
+
+UNKNOWN_CODE = "unknown_code"
+"""The state of a history's place whose code no alarm is known for."""
 
 EFFICIENCY = "efficiency"
 """The heat recovery efficiency, which no point holds: it is worked out from three."""
@@ -31,6 +37,14 @@ EFFICIENCY = "efficiency"
 @dataclass(frozen=True, kw_only=True)
 class NilanSensorDescription(NilanEntityDescription, SensorEntityDescription):
     """A sensor of one point."""
+
+
+@dataclass(frozen=True, kw_only=True)
+class NilanHistoryDescription(NilanEntityDescription, SensorEntityDescription):
+    """One place of a list of what the unit has raised, active or not."""
+
+    code: Key[int]
+    """The point holding the unit's own number for `point`."""
 
 
 def _reading(
@@ -91,13 +105,37 @@ def _state(
     )
 
 
+def _history(point: Key[Alarm], code: Key[int]) -> NilanHistoryDescription:
+    return NilanHistoryDescription(
+        key=str(point),
+        translation_key=str(point),
+        point=point,
+        code=code,
+        device_class=SensorDeviceClass.ENUM,
+        entity_category=EntityCategory.DIAGNOSTIC,
+    )
+
+
+HISTORY: tuple[NilanHistoryDescription, ...] = (
+    _history(PointKey.ALARM_HISTORY_1, PointKey.ALARM_HISTORY_1_CODE),
+    _history(PointKey.ALARM_HISTORY_2, PointKey.ALARM_HISTORY_2_CODE),
+    _history(PointKey.ALARM_HISTORY_3, PointKey.ALARM_HISTORY_3_CODE),
+    _history(PointKey.ALARM_HISTORY_4, PointKey.ALARM_HISTORY_4_CODE),
+    _history(PointKey.ALARM_HISTORY_5, PointKey.ALARM_HISTORY_5_CODE),
+    _history(PointKey.INFO_HISTORY_1, PointKey.INFO_HISTORY_1_CODE),
+    _history(PointKey.INFO_HISTORY_2, PointKey.INFO_HISTORY_2_CODE),
+    _history(PointKey.INFO_HISTORY_3, PointKey.INFO_HISTORY_3_CODE),
+    _history(PointKey.INFO_HISTORY_4, PointKey.INFO_HISTORY_4_CODE),
+    _history(PointKey.INFO_HISTORY_5, PointKey.INFO_HISTORY_5_CODE),
+)
+
+HISTORY_CODES: frozenset[Key[int]] = frozenset(description.code for description in HISTORY)
+"""The points shown as an attribute of a history's place, not as an entity."""
+
 SENSORS: tuple[NilanSensorDescription, ...] = (
     _code(PointKey.ALARM_1_CODE),
     _code(PointKey.ALARM_2_CODE),
     _code(PointKey.ALARM_3_CODE),
-    _code(PointKey.ALARM_1_INFO),
-    _code(PointKey.ALARM_2_INFO),
-    _code(PointKey.ALARM_3_INFO),
     _code(PointKey.ALARM_BITS),
     _code(PointKey.ALARM_BITS_HIGH),
     _code(PointKey.STATE_CODE),
@@ -221,6 +259,7 @@ async def async_setup_entry(
     sensors: list[SensorEntity] = [
         NilanSensor(data, description) for description in describe(data, SENSORS)
     ]
+    sensors.extend(NilanHistory(data, description) for description in describe(data, HISTORY))
     if all(data.client.has(key) for key in EFFICIENCY_FROM):
         sensors.append(NilanEfficiency(data))
     async_add_entities(sensors)
@@ -245,6 +284,30 @@ class NilanSensor(NilanPointEntity, SensorEntity):
             self._attr_native_value = value
         else:
             self._attr_native_value = None
+
+
+class NilanHistory(NilanPointEntity, SensorEntity):
+    """What the unit raised at one place of a history, by its name, with the unit's own code as an
+    attribute; a code no name is known for is shown as an unknown code.
+
+    Both come from the one point holding the code: the client tells each point's change by itself,
+    so a name and a code of two points would for a moment not belong together.
+    """
+
+    def __init__(self, data: NilanData, description: NilanHistoryDescription) -> None:
+        (point,) = data.client.select([description.point])
+        self._names = {code: state_name(state) for code, state in (point.codes or {}).items()}
+        self._attr_options = [*(state_name(state) for state in point.states), UNKNOWN_CODE]
+        self._code = description.code
+        super().__init__(data, description)
+
+    def _watched(self) -> tuple[Key[Any], ...]:
+        return (self._code,)
+
+    def _show(self) -> None:
+        code = self._current(self._code)
+        self._attr_extra_state_attributes = {**self._attr_extra_state_attributes, ATTR_CODE: code}
+        self._attr_native_value = None if code is None else self._names.get(code, UNKNOWN_CODE)
 
 
 class NilanEfficiency(NilanEntity, SensorEntity):

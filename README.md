@@ -194,6 +194,12 @@ at each level, is a sensor; a CTS400's installer and fire protection settings ar
 sensors, disabled until you enable them. The heat recovery efficiency is worked out from the outdoor, supply
 and extract air temperatures.
 
+A CTS400 also remembers what it has raised, the latest first, whether or not it is over. **Alarm
+history 1** and on are its warnings and alarms, such as a failed sensor; **Info history 1** and on
+are what is only for information, such as a filter to change. Each shows what it was, and has the
+unit's own number as the attribute `code`; a number the integration does not know is an unknown code.
+What is active now is shown by **Alarm** and **Filter change**.
+
 ## How data is updated
 
 The library reads each value at its own rate, and only what an enabled entity shows; a setting
@@ -202,8 +208,8 @@ values; if it leaves the next one unanswered too, they are unavailable until it 
 
 ## Known limitations
 
-- The alarm code entities read the registers Nilan's manual names. On a CTS400 with its filter
-  alarm active they read 0; what they show for other alarms is not known yet.
+- A CTS400 does not tell when what is in its histories happened. Its alarm history has only been read
+  empty; that a fault shows there is what Nilan's manual says.
 
 ## Troubleshooting
 

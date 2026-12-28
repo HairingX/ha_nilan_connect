@@ -4,20 +4,26 @@
       "alarm_1_code": {
         "default": "mdi:alarm-light"
       },
-      "alarm_1_info": {
-        "default": "mdi:alarm-light"
-      },
       "alarm_2_code": {
-        "default": "mdi:alarm-light"
-      },
-      "alarm_2_info": {
         "default": "mdi:alarm-light"
       },
       "alarm_3_code": {
         "default": "mdi:alarm-light"
       },
-      "alarm_3_info": {
-        "default": "mdi:alarm-light"
+      "alarm_history_1": {
+        "default": "mdi:history"
+      },
+      "alarm_history_2": {
+        "default": "mdi:history"
+      },
+      "alarm_history_3": {
+        "default": "mdi:history"
+      },
+      "alarm_history_4": {
+        "default": "mdi:history"
+      },
+      "alarm_history_5": {
+        "default": "mdi:history"
       },
       "fan_dutycycle_extract": {
         "default": "mdi:fan"
@@ -75,6 +81,21 @@
       },
       "fan_level4_extract_preset": {
         "default": "mdi:fan"
+      },
+      "info_history_1": {
+        "default": "mdi:history"
+      },
+      "info_history_2": {
+        "default": "mdi:history"
+      },
+      "info_history_3": {
+        "default": "mdi:history"
+      },
+      "info_history_4": {
+        "default": "mdi:history"
+      },
+      "info_history_5": {
+        "default": "mdi:history"
       },
       "water_valve_position": {
         "default": "mdi:valve"

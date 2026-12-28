@@ -35,6 +35,7 @@ from .guide import entity_names
 from .mapping import Plain
 from .number import has_range
 from .select import NOT_CHOSEN
+from .sensor import HISTORY_CODES
 from .value_tests import add_value_test, plain, reading
 
 _LOGGER = logging.getLogger(__name__)
@@ -72,11 +73,13 @@ WRITING: Final = "value_writing"
 
 def values_under_test(client: Client) -> list[Point[Any]]:
     """The points the unit shows only at the Test level that can be read and compared: candidates
-    and inferred points; none below the Test level."""
+    and inferred points; none below the Test level. A history's code is compared as the point it is
+    the code of, whose raw registers hold it."""
     if client.level is not Level.TEST:
         return []
     return [point for point in client.points.values()
-            if point.readable and (point.candidate is not None or point.certainty is Certainty.INFERRED)]
+            if point.readable and (point.candidate is not None or point.certainty is Certainty.INFERRED)
+            and point.key not in HISTORY_CODES]
 
 
 def write_testable(point: Point[Any]) -> bool:

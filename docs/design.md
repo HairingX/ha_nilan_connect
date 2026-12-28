@@ -302,8 +302,11 @@ unavailable.
   an Optima 270's gateway does not take writes to the fans' speeds at each level, which other
   units write. Its description is marked `read_only`; both entities have the same unique id, on
   different platforms, and the unit's model says which one it has.
-- An alarm code and its info are numbers without an order, so they have no state class and no
-  long-term statistics.
+- An alarm code is a number without an order, so it has no state class and no long-term statistics.
+- A CTS400 keeps two histories, of alarms and of incidents for information, which say nothing of what
+  is active now: `alarm_status` and `filter_ok` do. Each place is one diagnostic sensor, 1 the
+  latest, that shows the incident by its name and has the unit's own number as the attribute `code`.
+  A number no name is known for is the state `unknown_code`, so that it is told from a place not read.
 - The heat recovery efficiency is the supply side's temperature ratio,
   (supply - outdoor) / (extract - outdoor) x 100: EN 308's temperature ratio, as Czech Technical
   University's course "Ventilation 7. Air to Air Heat Recovery" gives it (page 2), and as Svensk
@@ -325,6 +328,11 @@ that renamed it. Where the new key's entity exists already, the old one is remov
 |---|---|---|---|
 | Optima 301, 312, 314 | sensor | `temp_before_condenser` | `temp_before_evaporator` |
 | Optima 301, 312 | sensor | `temp_room` | `temp_room_panel` |
+| CTS400 | sensor | `alarm_1`, `alarm_2`, `alarm_3` | `alarm_history_1`, `alarm_history_2`, `alarm_history_3` |
+
+A CTS400's `alarm_1_code` to `alarm_3_code` and `alarm_1_info` to `alarm_3_info` have no entity any
+more: the codes are the attribute `code` of the alarm history, and the infos, which were bare numbers,
+are the info history, whose state is a name.
 
 ### The thermostat
 

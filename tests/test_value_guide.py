@@ -226,6 +226,14 @@ async def test_testing_a_value_is_offered_only_at_the_test_level_on_a_unit_with_
     await hass.async_block_till_done()
 
 
+@pytest.mark.parametrize("gateway", [CTS400], indirect=True, ids=["cts400"])
+async def test_a_historys_place_is_one_test_value_and_not_its_code_too(
+    hass: HomeAssistant, loaded: NilanData
+) -> None:
+    offered = {str(point.key) for point in value_guide.values_under_test(loaded.client)}
+    assert {key for key in offered if "history" in key} == {"alarm_history_4", "alarm_history_5"}
+
+
 async def test_testing_a_value_is_not_offered_while_the_unit_is_not_loaded(
     hass: HomeAssistant, config_entry: MockConfigEntry
 ) -> None:

@@ -229,20 +229,6 @@
           }
         }
       },
-      "alarm_1_info": {
-        "name": "Alarminfo 1",
-        "state_attributes": {
-          "certainty": {
-            "name": "Sikkerhed",
-            "state": {
-              "verified": "Verificeret",
-              "reported": "Dokumenteret",
-              "inferred": "Udledt",
-              "test-candidate": "Test"
-            }
-          }
-        }
-      },
       "alarm_2": {
         "name": "Alarm 2",
         "state": {
@@ -365,20 +351,6 @@
       },
       "alarm_2_code": {
         "name": "Alarmkode 2",
-        "state_attributes": {
-          "certainty": {
-            "name": "Sikkerhed",
-            "state": {
-              "verified": "Verificeret",
-              "reported": "Dokumenteret",
-              "inferred": "Udledt",
-              "test-candidate": "Test"
-            }
-          }
-        }
-      },
-      "alarm_2_info": {
-        "name": "Alarminfo 2",
         "state_attributes": {
           "certainty": {
             "name": "Sikkerhed",
@@ -525,8 +497,33 @@
           }
         }
       },
-      "alarm_3_info": {
-        "name": "Alarminfo 3",
+      "alarm_history_1": {
+        "name": "Alarmhistorik 1",
+        "state": {
+          "none": "Ingen alarm",
+          "change_filter": "Skift filter",
+          "emergency_stop": "Nødstop",
+          "defrost_timeout_exchanger": "Afisning tog for lang tid (veksler)",
+          "humidity_sensor_error": "Fejl i fugtføler",
+          "co2_sensor_error": "Fejl i CO2-føler",
+          "afterheat_frost_thermostat_error": "Fejl i eftervarmens frosttermostat",
+          "afterheat_frost_risk": "Risiko for frost i eftervarme",
+          "afterheat_frost": "Frost i eftervarme",
+          "fire": "Brand",
+          "fire_input": "Brandindgang",
+          "room_temperature_low": "Lav rumtemperatur",
+          "sensor_t1_open": "Føler T1 afbrudt",
+          "sensor_t2_open": "Føler T2 afbrudt",
+          "sensor_t3_open": "Føler T3 afbrudt",
+          "sensor_t4_open": "Føler T4 afbrudt",
+          "sensor_t7_open": "Føler T7 afbrudt",
+          "sensor_t1_short": "Føler T1 kortsluttet",
+          "sensor_t2_short": "Føler T2 kortsluttet",
+          "sensor_t3_short": "Føler T3 kortsluttet",
+          "sensor_t4_short": "Føler T4 kortsluttet",
+          "sensor_t7_short": "Føler T7 kortsluttet",
+          "unknown_code": "Ukendt kode"
+        },
         "state_attributes": {
           "certainty": {
             "name": "Sikkerhed",
@@ -536,6 +533,177 @@
               "inferred": "Udledt",
               "test-candidate": "Test"
             }
+          },
+          "code": {
+            "name": "Kode"
+          }
+        }
+      },
+      "alarm_history_2": {
+        "name": "Alarmhistorik 2",
+        "state": {
+          "none": "Ingen alarm",
+          "change_filter": "Skift filter",
+          "emergency_stop": "Nødstop",
+          "defrost_timeout_exchanger": "Afisning tog for lang tid (veksler)",
+          "humidity_sensor_error": "Fejl i fugtføler",
+          "co2_sensor_error": "Fejl i CO2-føler",
+          "afterheat_frost_thermostat_error": "Fejl i eftervarmens frosttermostat",
+          "afterheat_frost_risk": "Risiko for frost i eftervarme",
+          "afterheat_frost": "Frost i eftervarme",
+          "fire": "Brand",
+          "fire_input": "Brandindgang",
+          "room_temperature_low": "Lav rumtemperatur",
+          "sensor_t1_open": "Føler T1 afbrudt",
+          "sensor_t2_open": "Føler T2 afbrudt",
+          "sensor_t3_open": "Føler T3 afbrudt",
+          "sensor_t4_open": "Føler T4 afbrudt",
+          "sensor_t7_open": "Føler T7 afbrudt",
+          "sensor_t1_short": "Føler T1 kortsluttet",
+          "sensor_t2_short": "Føler T2 kortsluttet",
+          "sensor_t3_short": "Føler T3 kortsluttet",
+          "sensor_t4_short": "Føler T4 kortsluttet",
+          "sensor_t7_short": "Føler T7 kortsluttet",
+          "unknown_code": "Ukendt kode"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Kode"
+          }
+        }
+      },
+      "alarm_history_3": {
+        "name": "Alarmhistorik 3",
+        "state": {
+          "none": "Ingen alarm",
+          "change_filter": "Skift filter",
+          "emergency_stop": "Nødstop",
+          "defrost_timeout_exchanger": "Afisning tog for lang tid (veksler)",
+          "humidity_sensor_error": "Fejl i fugtføler",
+          "co2_sensor_error": "Fejl i CO2-føler",
+          "afterheat_frost_thermostat_error": "Fejl i eftervarmens frosttermostat",
+          "afterheat_frost_risk": "Risiko for frost i eftervarme",
+          "afterheat_frost": "Frost i eftervarme",
+          "fire": "Brand",
+          "fire_input": "Brandindgang",
+          "room_temperature_low": "Lav rumtemperatur",
+          "sensor_t1_open": "Føler T1 afbrudt",
+          "sensor_t2_open": "Føler T2 afbrudt",
+          "sensor_t3_open": "Føler T3 afbrudt",
+          "sensor_t4_open": "Føler T4 afbrudt",
+          "sensor_t7_open": "Føler T7 afbrudt",
+          "sensor_t1_short": "Føler T1 kortsluttet",
+          "sensor_t2_short": "Føler T2 kortsluttet",
+          "sensor_t3_short": "Føler T3 kortsluttet",
+          "sensor_t4_short": "Føler T4 kortsluttet",
+          "sensor_t7_short": "Føler T7 kortsluttet",
+          "unknown_code": "Ukendt kode"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Kode"
+          }
+        }
+      },
+      "alarm_history_4": {
+        "name": "Alarmhistorik 4",
+        "state": {
+          "none": "Ingen alarm",
+          "change_filter": "Skift filter",
+          "emergency_stop": "Nødstop",
+          "defrost_timeout_exchanger": "Afisning tog for lang tid (veksler)",
+          "humidity_sensor_error": "Fejl i fugtføler",
+          "co2_sensor_error": "Fejl i CO2-føler",
+          "afterheat_frost_thermostat_error": "Fejl i eftervarmens frosttermostat",
+          "afterheat_frost_risk": "Risiko for frost i eftervarme",
+          "afterheat_frost": "Frost i eftervarme",
+          "fire": "Brand",
+          "fire_input": "Brandindgang",
+          "room_temperature_low": "Lav rumtemperatur",
+          "sensor_t1_open": "Føler T1 afbrudt",
+          "sensor_t2_open": "Føler T2 afbrudt",
+          "sensor_t3_open": "Føler T3 afbrudt",
+          "sensor_t4_open": "Føler T4 afbrudt",
+          "sensor_t7_open": "Føler T7 afbrudt",
+          "sensor_t1_short": "Føler T1 kortsluttet",
+          "sensor_t2_short": "Føler T2 kortsluttet",
+          "sensor_t3_short": "Føler T3 kortsluttet",
+          "sensor_t4_short": "Føler T4 kortsluttet",
+          "sensor_t7_short": "Føler T7 kortsluttet",
+          "unknown_code": "Ukendt kode"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Kode"
+          }
+        }
+      },
+      "alarm_history_5": {
+        "name": "Alarmhistorik 5",
+        "state": {
+          "none": "Ingen alarm",
+          "change_filter": "Skift filter",
+          "emergency_stop": "Nødstop",
+          "defrost_timeout_exchanger": "Afisning tog for lang tid (veksler)",
+          "humidity_sensor_error": "Fejl i fugtføler",
+          "co2_sensor_error": "Fejl i CO2-føler",
+          "afterheat_frost_thermostat_error": "Fejl i eftervarmens frosttermostat",
+          "afterheat_frost_risk": "Risiko for frost i eftervarme",
+          "afterheat_frost": "Frost i eftervarme",
+          "fire": "Brand",
+          "fire_input": "Brandindgang",
+          "room_temperature_low": "Lav rumtemperatur",
+          "sensor_t1_open": "Føler T1 afbrudt",
+          "sensor_t2_open": "Føler T2 afbrudt",
+          "sensor_t3_open": "Føler T3 afbrudt",
+          "sensor_t4_open": "Føler T4 afbrudt",
+          "sensor_t7_open": "Føler T7 afbrudt",
+          "sensor_t1_short": "Føler T1 kortsluttet",
+          "sensor_t2_short": "Føler T2 kortsluttet",
+          "sensor_t3_short": "Føler T3 kortsluttet",
+          "sensor_t4_short": "Føler T4 kortsluttet",
+          "sensor_t7_short": "Føler T7 kortsluttet",
+          "unknown_code": "Ukendt kode"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Kode"
           }
         }
       },
@@ -964,6 +1132,216 @@
               "inferred": "Udledt",
               "test-candidate": "Test"
             }
+          }
+        }
+      },
+      "info_history_1": {
+        "name": "Infohistorik 1",
+        "state": {
+          "none": "Ingen",
+          "change_filter": "Skift filter",
+          "emergency_stop": "Nødstop",
+          "defrost_timeout_exchanger": "Afisning tog for lang tid (veksler)",
+          "humidity_sensor_error": "Fejl i fugtføler",
+          "co2_sensor_error": "Fejl i CO2-føler",
+          "afterheat_frost_thermostat_error": "Fejl i eftervarmens frosttermostat",
+          "afterheat_frost_risk": "Risiko for frost i eftervarme",
+          "afterheat_frost": "Frost i eftervarme",
+          "fire": "Brand",
+          "fire_input": "Brandindgang",
+          "room_temperature_low": "Lav rumtemperatur",
+          "sensor_t1_open": "Føler T1 afbrudt",
+          "sensor_t2_open": "Føler T2 afbrudt",
+          "sensor_t3_open": "Føler T3 afbrudt",
+          "sensor_t4_open": "Føler T4 afbrudt",
+          "sensor_t7_open": "Føler T7 afbrudt",
+          "sensor_t1_short": "Føler T1 kortsluttet",
+          "sensor_t2_short": "Føler T2 kortsluttet",
+          "sensor_t3_short": "Føler T3 kortsluttet",
+          "sensor_t4_short": "Føler T4 kortsluttet",
+          "sensor_t7_short": "Føler T7 kortsluttet",
+          "unknown_code": "Ukendt kode"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Kode"
+          }
+        }
+      },
+      "info_history_2": {
+        "name": "Infohistorik 2",
+        "state": {
+          "none": "Ingen",
+          "change_filter": "Skift filter",
+          "emergency_stop": "Nødstop",
+          "defrost_timeout_exchanger": "Afisning tog for lang tid (veksler)",
+          "humidity_sensor_error": "Fejl i fugtføler",
+          "co2_sensor_error": "Fejl i CO2-føler",
+          "afterheat_frost_thermostat_error": "Fejl i eftervarmens frosttermostat",
+          "afterheat_frost_risk": "Risiko for frost i eftervarme",
+          "afterheat_frost": "Frost i eftervarme",
+          "fire": "Brand",
+          "fire_input": "Brandindgang",
+          "room_temperature_low": "Lav rumtemperatur",
+          "sensor_t1_open": "Føler T1 afbrudt",
+          "sensor_t2_open": "Føler T2 afbrudt",
+          "sensor_t3_open": "Føler T3 afbrudt",
+          "sensor_t4_open": "Føler T4 afbrudt",
+          "sensor_t7_open": "Føler T7 afbrudt",
+          "sensor_t1_short": "Føler T1 kortsluttet",
+          "sensor_t2_short": "Føler T2 kortsluttet",
+          "sensor_t3_short": "Føler T3 kortsluttet",
+          "sensor_t4_short": "Føler T4 kortsluttet",
+          "sensor_t7_short": "Føler T7 kortsluttet",
+          "unknown_code": "Ukendt kode"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Kode"
+          }
+        }
+      },
+      "info_history_3": {
+        "name": "Infohistorik 3",
+        "state": {
+          "none": "Ingen",
+          "change_filter": "Skift filter",
+          "emergency_stop": "Nødstop",
+          "defrost_timeout_exchanger": "Afisning tog for lang tid (veksler)",
+          "humidity_sensor_error": "Fejl i fugtføler",
+          "co2_sensor_error": "Fejl i CO2-føler",
+          "afterheat_frost_thermostat_error": "Fejl i eftervarmens frosttermostat",
+          "afterheat_frost_risk": "Risiko for frost i eftervarme",
+          "afterheat_frost": "Frost i eftervarme",
+          "fire": "Brand",
+          "fire_input": "Brandindgang",
+          "room_temperature_low": "Lav rumtemperatur",
+          "sensor_t1_open": "Føler T1 afbrudt",
+          "sensor_t2_open": "Føler T2 afbrudt",
+          "sensor_t3_open": "Føler T3 afbrudt",
+          "sensor_t4_open": "Føler T4 afbrudt",
+          "sensor_t7_open": "Føler T7 afbrudt",
+          "sensor_t1_short": "Føler T1 kortsluttet",
+          "sensor_t2_short": "Føler T2 kortsluttet",
+          "sensor_t3_short": "Føler T3 kortsluttet",
+          "sensor_t4_short": "Føler T4 kortsluttet",
+          "sensor_t7_short": "Føler T7 kortsluttet",
+          "unknown_code": "Ukendt kode"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Kode"
+          }
+        }
+      },
+      "info_history_4": {
+        "name": "Infohistorik 4",
+        "state": {
+          "none": "Ingen",
+          "change_filter": "Skift filter",
+          "emergency_stop": "Nødstop",
+          "defrost_timeout_exchanger": "Afisning tog for lang tid (veksler)",
+          "humidity_sensor_error": "Fejl i fugtføler",
+          "co2_sensor_error": "Fejl i CO2-føler",
+          "afterheat_frost_thermostat_error": "Fejl i eftervarmens frosttermostat",
+          "afterheat_frost_risk": "Risiko for frost i eftervarme",
+          "afterheat_frost": "Frost i eftervarme",
+          "fire": "Brand",
+          "fire_input": "Brandindgang",
+          "room_temperature_low": "Lav rumtemperatur",
+          "sensor_t1_open": "Føler T1 afbrudt",
+          "sensor_t2_open": "Føler T2 afbrudt",
+          "sensor_t3_open": "Føler T3 afbrudt",
+          "sensor_t4_open": "Føler T4 afbrudt",
+          "sensor_t7_open": "Føler T7 afbrudt",
+          "sensor_t1_short": "Føler T1 kortsluttet",
+          "sensor_t2_short": "Føler T2 kortsluttet",
+          "sensor_t3_short": "Føler T3 kortsluttet",
+          "sensor_t4_short": "Føler T4 kortsluttet",
+          "sensor_t7_short": "Føler T7 kortsluttet",
+          "unknown_code": "Ukendt kode"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Kode"
+          }
+        }
+      },
+      "info_history_5": {
+        "name": "Infohistorik 5",
+        "state": {
+          "none": "Ingen",
+          "change_filter": "Skift filter",
+          "emergency_stop": "Nødstop",
+          "defrost_timeout_exchanger": "Afisning tog for lang tid (veksler)",
+          "humidity_sensor_error": "Fejl i fugtføler",
+          "co2_sensor_error": "Fejl i CO2-føler",
+          "afterheat_frost_thermostat_error": "Fejl i eftervarmens frosttermostat",
+          "afterheat_frost_risk": "Risiko for frost i eftervarme",
+          "afterheat_frost": "Frost i eftervarme",
+          "fire": "Brand",
+          "fire_input": "Brandindgang",
+          "room_temperature_low": "Lav rumtemperatur",
+          "sensor_t1_open": "Føler T1 afbrudt",
+          "sensor_t2_open": "Føler T2 afbrudt",
+          "sensor_t3_open": "Føler T3 afbrudt",
+          "sensor_t4_open": "Føler T4 afbrudt",
+          "sensor_t7_open": "Føler T7 afbrudt",
+          "sensor_t1_short": "Føler T1 kortsluttet",
+          "sensor_t2_short": "Føler T2 kortsluttet",
+          "sensor_t3_short": "Føler T3 kortsluttet",
+          "sensor_t4_short": "Føler T4 kortsluttet",
+          "sensor_t7_short": "Føler T7 kortsluttet",
+          "unknown_code": "Ukendt kode"
+        },
+        "state_attributes": {
+          "certainty": {
+            "name": "Sikkerhed",
+            "state": {
+              "verified": "Verificeret",
+              "reported": "Dokumenteret",
+              "inferred": "Udledt",
+              "test-candidate": "Test"
+            }
+          },
+          "code": {
+            "name": "Kode"
           }
         }
       },
